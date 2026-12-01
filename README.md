@@ -1,6 +1,6 @@
 # Cuenta regresiva de cumpleaños
 
-Abre `cuenta_regresiva_de_cumplea_os_1_10_dic.html` en el navegador. Mantén la carpeta `assets` junto al HTML para que los estilos y módulos se carguen correctamente.
+Abre `index.html` en el navegador. Mantén la carpeta `assets` junto al HTML para que los estilos y módulos se carguen correctamente.
 
 ## Estructura
 
