@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-error-container":"#93000a","on-tertiary":"#ffffff","tertiary-container":"#a29fb0","on-surface":"#20182a","on-tertiary-fixed-variant":"#474553","surface-bright":"#fff7ff","primary-fixed":"#ffd9de","on-tertiary-fixed":"#1b1a27","on-secondary-container":"#785d25","surface-dim":"#e3d5ee","inverse-primary":"#ffb2bf","surface-container-lowest":"#ffffff","primary":"#8b4b58","secondary-fixed-dim":"#e6c280","surface-container-low":"#fbf0ff","error-container":"#ffdad6","inverse-on-surface":"#f9edff","inverse-surface":"#362d3f","primary-fixed-dim":"#ffb2bf","background":"#fff7ff","on-secondary-fixed-variant":"#5b430c","on-secondary":"#ffffff","outline-variant":"#d7c1c4","surface-container-high":"#f1e3fc","on-primary-container":"#5d2633","surface-tint":"#8b4b58","secondary":"#755a23","outline":"#847375","on-primary-fixed":"#390917","on-error":"#ffffff","secondary-container":"#fdd894","primary-container":"#d88c9a","on-surface-variant":"#524345","tertiary-fixed-dim":"#c8c4d6","on-primary-fixed-variant":"#6f3441","on-primary":"#ffffff","secondary-fixed":"#ffdea5","surface-container":"#f6e9ff","tertiary":"#5e5d6c","surface-container-highest":"#ecddf6","surface":"#fff7ff","on-tertiary-container":"#373644","tertiary-fixed":"#e4e0f2","on-background":"#20182a","error":"#ba1a1a","surface-variant":"#ecddf6","on-secondary-fixed":"#261900"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"1.5rem","space-sm":"0.5rem","space-xl":"2.5rem","gutter":"1rem","space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem"},"fontFamily":{"display-lg":["Playfair Display"],"display-lg-mobile":["Playfair Display"],"headline-lg":["Playfair Display"],"headline-md":["Playfair Display"],"label-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-sm":["Playfair Display"]},"fontSize":{"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"30px","fontWeight":"500"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.05em","fontWeight":"500"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"body-lg":["17px",{"lineHeight":"28px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"500"}]}}}}</script></head><body class="bg-surface flex flex-col font-body-md text-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button class="w-12 h-12 flex items-center justify-center text-on-surface hover:text-primary transition-colors" onclick="history.back()"><span class="material-symbols-outlined">arrow_back_ios_new</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface">Dia Del Cumpleanos</h1></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="flex flex-col relative w-full px-margin pt-16 bg-surface"><div class="flex flex-col w-full pb-28 relative overflow-hidden">
+<!-- Ambient pastel confetti & soft glows -->
+<div class="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-primary-fixed/40 via-surface-container/30 to-transparent rounded-full blur-3xl -z-10"></div>
+<div class="pointer-events-none absolute inset-0 overflow-hidden -z-10" id="confetti-layer"></div>
+<!-- Discreet top back button -->
+<div class="flex items-center justify-between pt-space-sm pb-space-md">
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-low/80 text-on-surface-variant font-label-md text-label-md hover:bg-primary-fixed/60 hover:text-on-primary-fixed transition-all shadow-sm" onclick="history.back()">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Volver a los días</span>
+</button>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container/70 text-on-secondary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">celebration</span>
+      Día 10
+    </span>
+</div>
+<!-- Emotional Hero Header -->
+<header class="flex flex-col items-center text-center px-space-sm pt-space-xs pb-space-lg">
+<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-primary-fixed/70 text-on-primary-fixed font-label-md text-label-md mb-space-sm shadow-sm">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">cake</span>
+<span>10 de diciembre • El gran día</span>
+</div>
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface tracking-tight">
+      ¡Feliz Cumpleaños!
+    </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs max-w-xs">
+      Hoy celebramos tu luz, tu risa y cada momento que hace que el mundo sea más bonito contigo.
+    </p>
+</header>
+<!-- Main Letter Card -->
+<article class="w-full rounded-[24px] bg-surface-container-lowest p-space-lg shadow-[0_12px_32px_rgba(59,50,69,0.07)] flex flex-col gap-space-md relative overflow-hidden">
+<div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-primary-container via-secondary-fixed-dim to-tertiary-fixed-dim"></div>
+<!-- Wax seal / Keepsake header -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Para ti, en tu día</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Carta especial de cumpleaños</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed-dim text-[22px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<!-- Long Emotional Letter -->
+<div class="flex flex-col gap-space-md font-body-md text-body-md text-on-surface leading-relaxed">
+<p>
+        Querida, por fin llegó el 10 de diciembre. Durante estos diez días quise recordarte poco a poco cuánto significas para mí, pero hoy quiero decírtelo sin guardarme nada: gracias por existir, por tu forma tan dulce de mirar la vida y por hacer que incluso los días grises tengan un brillo distinto.
+      </p>
+<p>
+        Admiro tu fuerza silenciosa, tu ternura en los pequeños detalles y esa risa contagiosa que siempre logra calmar cualquier tormenta. Cada recuerdo a tu lado es un tesoro que guardo con todo mi cariño.
+      </p>
+<p>
+        Deseo que este nuevo año de vida te regale mañanas tranquilas, sueños cumplidos, abrazos largos y motivos infinitos para sonreír. Que nunca te falte amor, paz ni la certeza de lo mucho que te quiero.
+      </p>
+<p class="font-headline-sm text-headline-sm text-primary pt-space-xs">
+        Con todo mi amor, hoy y siempre.
+      </p>
+</div>
+<!-- Special Memories Strip -->
+<div class="pt-space-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Pequeños recuerdos especiales</span>
+<span class="font-label-sm text-label-sm text-primary">3 momentos</span>
+</div>
+<div class="grid grid-cols-3 gap-space-sm">
+<div class="flex flex-col gap-1.5">
+<div class="aspect-square w-full rounded-xl overflow-hidden bg-surface-container-low shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Soft pastel aesthetic polaroid style photo of two iced coffees and pastries on a warm cream wooden table in morning sunlight, cozy romantic mood, delicate rose and peach tones, shallow depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWSiw6nnIOcwxDcWImHBepkY4MT9wWGDaT66n-QibUe5WrF4-y9BtuwUIyjqCpuqNkJIkJ6AmuK9WKfC6TWphzC_COc-uLvjEMk7D3NVxDFFpmsVZf1t5G5vOYCKKoiahc8aVdyCDoE_vLISos2JzsPN5A4AIztDevKvDW72j56122HkOzN-2AnhX8xQiFne1QDNlVPx3tDbD6oooktmYCpmTBPUl5o9UA1qBriGo"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate text-center">Cafés de mañana</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="aspect-square w-full rounded-xl overflow-hidden bg-surface-container-low shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Dreamy golden hour sunset over a quiet beach with soft lavender and pastel pink sky, gentle waves, warm nostalgic film photography style, peaceful and affectionate atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiBLsMTLbfzd4cHMbwIaWezvVOA9MYTJ6Zv9PnBArvkiHDAXcvIYxb6txPxQ-fjdf3iQVRRWOhyU224gxJcjQtz5PFSXWtNfK1WAsu6qlDjQC_TjoONmbO5gIxIy4wWSUcLJfx6_9DFuNBhotJAzYO638fAcqu-uraIv7YEJ51TesxZ06qCUa93QeV5KjadV12AticVHsAKcOtPmQaqmk8Nu_4-QwIfSZnpmHHnIA"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate text-center">Atardecer juntos</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="aspect-square w-full rounded-xl overflow-hidden bg-surface-container-low shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Delicate bouquet of pastel pink peonies and dried lavender wrapped in warm cream kraft paper with a soft gold ribbon, natural window light, editorial minimalist aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTl4Eop4R3iYwfqpP5aQqs41pciqJr-zHnOwdk-Nri7o4V5FjAM0lUzEZTAx33kDgv9iIoSGnQW2HgOzG9OPCEPMy_lK9FAxanc7UpSfpEDWubU9HyVaqFHH4IHsztLPWwHiI5-7DyWlKtT0W_a7q6mjDkmEjasaqCDDFQUgcKIpdd-sqhvvx6aA7n4aS5tmybcSN3nJNRFXDwSezAOyv1dzYasc2pqmgJlpw4zgw"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate text-center">Tus flores</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Interactive Birthday Wish Button -->
+<div class="flex justify-center pt-space-lg">
+<button class="inline-flex items-center gap-space-sm px-6 py-3 rounded-full bg-primary text-on-primary font-label-lg text-label-lg shadow-[0_8px_24px_rgba(139,75,88,0.25)] active:scale-95 transition-transform" id="celebrate-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>Pedir un deseo</span>
+</button>
+</div>
+<!-- Minimalist Floating Music Player -->
+<div class="fixed bottom-4 inset-x-0 px-margin z-40 pointer-events-none">
+<div class="max-w-md mx-auto pointer-events-auto rounded-[24px] bg-surface-container-lowest/95 backdrop-blur-xl p-3 shadow-[0_12px_32px_rgba(59,50,69,0.12)] flex flex-col gap-2">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-xl overflow-hidden bg-primary-fixed shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Minimalist pastel album cover art with soft pink, lavender, and warm gold watercolor washes, dreamy romantic music aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcw6RKJiMquUTVBbf_9XKXcZ0iZu53q0ev0IpDozrvAqqBCa68dqGFM1f4A2kztRGIqRhHckSU8JqDHGu6UrH1IkSESU2QfaN4zRgowGo0l-NonCLMRFb9CwmBn6z2acECMsJjE-OF53_fAODzKs3LanjxjefX22_zxPBqV4mvGxqnQXCg-eaPqWKowCLU5NZT5V_wWQUybB2UG6fJyDfwgbdbNNlShqKOB-f7PSA"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Nuestra Canción</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Edición 10 de Diciembre</p>
+</div>
+</div>
+<button aria-label="Reproducir o pausar" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition-transform" id="play-toggle" type="button">
+<span class="material-symbols-outlined text-[22px]" id="play-icon" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<!-- Subtle progress bar -->
+<div class="w-full h-1 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full w-1/3 rounded-full bg-gradient-to-r from-primary-container to-secondary-fixed-dim transition-all duration-300" id="music-progress"></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const confettiLayer = document.getElementById('confetti-layer');
+    const colors = ['bg-primary-fixed', 'bg-secondary-container', 'bg-surface-container-high', 'bg-primary-container/60'];
+
+    function spawnConfetti(count) {
+      if (!confettiLayer) return;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        const size = Math.random() > 0.5 ? 'w-2 h-2' : 'w-1.5 h-3';
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        dot.className = `absolute rounded-full ${size} ${color} opacity-80 transition-all duration-[1800ms] ease-out`;
+        dot.style.left = Math.random() * 100 + '%';
+        dot.style.top = '-10px';
+        dot.style.transform = `rotate(${Math.random() * 360}deg)`;
+        confettiLayer.appendChild(dot);
+
+        requestAnimationFrame(() => {
+          dot.style.top = (60 + Math.random() * 40) + '%';
+          dot.style.opacity = '0';
+          dot.style.transform = `translateX(${(Math.random() - 0.5) * 60}px) rotate(${Math.random() * 720}deg)`;
+        });
+
+        setTimeout(() => dot.remove(), 1900);
+      }
+    }
+
+    spawnConfetti(18);
+
+    const celebrateBtn = document.getElementById('celebrate-btn');
+    if (celebrateBtn) {
+      celebrateBtn.addEventListener('click', () => {
+        spawnConfetti(28);
+        celebrateBtn.querySelector('span:last-child').textContent = '¡Deseo enviado!';
+      });
+    }
+
+    const playToggle = document.getElementById('play-toggle');
+    const playIcon = document.getElementById('play-icon');
+    const progress = document.getElementById('music-progress');
+    let isPlaying = false;
+    let pct = 33;
+    let timer = null;
+
+    if (playToggle && playIcon && progress) {
+      playToggle.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+        if (isPlaying) {
+          timer = setInterval(() => {
+            pct = pct >= 100 ? 0 : pct + 1;
+            progress.style.width = pct + '%';
+          }, 400);
+        } else {
+          clearInterval(timer);
+        }
+      });
+    }
+  })();
+</script></main></body></html>

@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuenta Regresiva para tu Cumpleaños ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <!-- Tipografía editorial compartida por las pantallas de diseño -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="min-h-screen relative selection:bg-pastelLavender selection:text-plum">
+
+  <!-- Canvas de celebración para el 10 de diciembre -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Elementos decorativos pastel flotantes -->
+  <div aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="blob-1 absolute -top-20 -left-20 w-80 h-80 rounded-full bg-pastelLavender/55 blur-3xl"></div>
+    <div class="blob-2 absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-pastelRose/55 blur-3xl"></div>
+    <div class="blob-3 absolute -bottom-24 left-1/4 w-96 h-96 rounded-full bg-pastelMint/55 blur-3xl"></div>
+    <div class="blob-1 absolute bottom-10 right-1/4 w-72 h-72 rounded-full bg-pastelButter/65 blur-3xl"></div>
+  </div>
+
+  <!-- Contenedor Toast (Notificaciones amigables) -->
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-md"></div>
+
+  <!-- Contenedor Principal -->
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-screen flex flex-col">
+
+    <!-- ==================== VISTA 1: CALENDARIO PRINCIPAL ==================== -->
+    <main id="calendar-view" class="view-transition flex-1 flex flex-col">
+      <!-- Encabezado & Cuenta Regresiva -->
+      <header class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-pastelLavender shadow-soft text-xs sm:text-sm font-bold text-mauve mb-4">
+          <span>🗓️</span>
+          <span>1 al 10 de Diciembre, 2026</span>
+          <span id="creator-badge" class="hidden ml-1 px-2 py-0.5 rounded-full bg-pastelPeach text-plum text-[11px]">Modo Vista Previa Activo</span>
+        </div>
+
+        <h1 id="main-header-title" class="text-3xl sm:text-5xl font-bold text-plum tracking-tight leading-tight mb-3">
+          Cuenta regresiva para tu cumpleaños ✨
+        </h1>
+        <p id="main-header-subtitle" class="text-mauve text-base sm:text-lg leading-relaxed mb-7">
+          Cada día hasta el 10 de diciembre guarda un pequeño detalle escrito especialmente para ti.
+        </p>
+
+        <!-- Reloj de Cuenta Regresiva -->
+        <div id="countdown-wrapper" class="bg-white/85 backdrop-blur-md rounded-[24px] p-4 sm:p-6 shadow-soft border border-white">
+          <div id="countdown-boxes" class="grid grid-cols-4 gap-2 sm:gap-4">
+            <div class="rounded-2xl bg-pastelLavender/60 py-3 px-2 sm:py-4">
+              <div id="cd-days" class="font-heading text-2xl sm:text-4xl font-bold text-plum">00</div>
+              <div class="text-xs sm:text-sm font-semibold text-mauve mt-0.5">Días</div>
+            </div>
+            <div class="rounded-2xl bg-pastelRose/60 py-3 px-2 sm:py-4">
+              <div id="cd-hours" class="font-heading text-2xl sm:text-4xl font-bold text-plum">00</div>
+              <div class="text-xs sm:text-sm font-semibold text-mauve mt-0.5">Horas</div>
+            </div>
+            <div class="rounded-2xl bg-pastelMint/60 py-3 px-2 sm:py-4">
+              <div id="cd-minutes" class="font-heading text-2xl sm:text-4xl font-bold text-plum">00</div>
+              <div class="text-xs sm:text-sm font-semibold text-mauve mt-0.5">Minutos</div>
+            </div>
+            <div class="rounded-2xl bg-pastelPeach/60 py-3 px-2 sm:py-4">
+              <div id="cd-seconds" class="font-heading text-2xl sm:text-4xl font-bold text-plum">00</div>
+              <div class="text-xs sm:text-sm font-semibold text-mauve mt-0.5">Segundos</div>
+            </div>
+          </div>
+
+          <!-- Mensaje cuando ya llegó el 10 de diciembre -->
+          <div id="birthday-arrived-banner" class="hidden py-2">
+            <p class="font-heading text-xl sm:text-2xl font-bold text-plum">
+              🎉 ¡Hoy es 10 de diciembre! ¡Feliz Cumpleaños! 🎂
+            </p>
+            <p class="text-sm text-mauve mt-1">Todos los días están desbloqueados. Abre el Día 10 para tu sorpresa final.</p>
+          </div>
+
+          <!-- Progreso conectado a los días desbloqueados del calendario -->
+          <div class="mt-5 text-left" role="group" aria-label="Progreso de la cuenta regresiva">
+            <div class="flex items-center justify-between gap-3 px-1 mb-2 text-xs sm:text-sm">
+              <span class="font-semibold text-mauve">Recuerdos desbloqueados</span>
+              <span id="countdown-progress-label" class="font-bold text-plum">0 de 10</span>
+            </div>
+            <div
+              id="countdown-progress-track"
+              class="w-full h-2 rounded-full bg-pastelLavender overflow-hidden"
+              role="progressbar"
+              aria-label="Recuerdos desbloqueados"
+              aria-valuemin="0"
+              aria-valuemax="10"
+              aria-valuenow="0"
+            >
+              <div id="countdown-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-pastelRose to-pastelButter transition-all duration-500"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Cuadrícula de 10 Días -->
+      <section aria-label="Calendario de 10 días" class="flex-1">
+        <div id="days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <!-- Las tarjetas se renderizan dinámicamente con JS -->
+        </div>
+      </section>
+
+      <!-- Pie de página con botón discreto para personalizar -->
+      <footer class="mt-12 pt-6 border-t border-plum/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-mauve">
+        <p class="text-center sm:text-left">Hecho con mucho cariño para celebrar tu día 🌷</p>
+        <button
+          id="open-editor-btn"
+          type="button"
+          class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-pastelLavender/50 text-plum font-semibold text-xs sm:text-sm shadow-soft border border-plum/10 transition-all duration-200 cursor-pointer"
+        >
+          <span>✏️</span>
+          <span>Personalizar textos y días</span>
+        </button>
+      </footer>
+    </main>
+
+    <!-- ==================== VISTA 2: INTERFAZ DEDICADA DE CADA DÍA ==================== -->
+    <section id="day-detail-view" class="hidden view-transition flex-1 flex flex-col max-w-3xl mx-auto w-full">
+      <!-- Barra superior de navegación -->
+      <div class="flex items-center justify-between gap-3 mb-6">
+        <button
+          id="back-to-calendar-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/90 hover:bg-white text-plum font-bold text-sm shadow-soft border border-plum/5 transition-all cursor-pointer"
+        >
+          <span>←</span>
+          <span>Volver al calendario</span>
+        </button>
+
+        <span id="detail-date-pill" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-plum bg-pastelLavender shadow-soft">
+          1 de Diciembre
+        </span>
+      </div>
+
+      <!-- Tarjeta Principal de Lectura del Día -->
+      <article id="detail-card-container" class="bg-white/90 backdrop-blur-md rounded-[24px] p-6 sm:p-10 shadow-soft border border-white flex-1 flex flex-col">
+        <!-- Banner especial solo visible en el Día 10 -->
+        <div id="day10-special-header" class="hidden mb-7 rounded-2xl bg-gradient-to-r from-pastelRose via-pastelButter to-pastelLavender p-5 sm:p-6 text-center border border-white shadow-inner">
+          <div class="text-3xl sm:text-4xl mb-2">🎂✨🎈</div>
+          <h3 class="font-heading text-xl sm:text-2xl font-bold text-plum">¡10 de Diciembre • ¡Feliz Cumpleaños!</h3>
+          <p class="text-sm sm:text-base text-mauve mt-1 mb-4">Que este nuevo año de vida esté lleno de luz, sonrisas y sueños cumplidos.</p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button
+              id="play-melody-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-plum text-white hover:bg-plum/90 font-bold text-sm shadow-soft transition-all cursor-pointer"
+            >
+              <span id="melody-icon">🎵</span>
+              <span id="melody-label">Escuchar melodía de cumpleaños</span>
+            </button>
+            <button
+              id="trigger-confetti-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/90 hover:bg-white text-plum font-bold text-sm shadow-soft transition-all cursor-pointer"
+            >
+              <span>🎊</span>
+              <span>Lanzar confeti</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cabecera del día -->
+        <div class="text-center mb-7">
+          <div id="detail-emoji-badge" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-[22px] bg-pastelLavender/70 flex items-center justify-center text-3xl sm:text-4xl shadow-soft mb-4">
+            🌷
+          </div>
+          <p id="detail-day-label" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-mauve mb-1">
+            Día 1 de 10
+          </p>
+          <h2 id="detail-title" class="font-heading text-2xl sm:text-4xl font-bold text-plum leading-snug">
+            Título del día
+          </h2>
+        </div>
+
+        <!-- Marco de Foto Opcional (se oculta limpiamente si no hay URL) -->
+        <figure id="detail-image-wrapper" class="hidden mb-8">
+          <div class="rounded-[22px] overflow-hidden bg-cream p-2 sm:p-3 border border-plum/10 shadow-soft">
+            <img
+              id="detail-image"
+              src=""
+              alt="Recuerdo especial del día"
+              class="w-full max-h-[420px] object-cover rounded-[16px]"
+            />
+          </div>
+        </figure>
+
+        <!-- Marco decorativo para recuerdos en video -->
+        <figure id="detail-video-wrapper" class="hidden mb-8">
+          <div class="rounded-[26px] bg-gradient-to-br from-pastelRose via-pastelLavender to-pastelButter p-1 shadow-soft">
+            <div class="rounded-[23px] bg-white/95 p-3 sm:p-4">
+              <div class="flex items-center justify-between gap-3 px-1 pb-3">
+                <span class="inline-flex items-center gap-2 rounded-full bg-pastelLavender/70 px-3 py-1.5 text-xs font-extrabold text-plum">🎞️ Un recuerdo para ti</span>
+                <span class="text-xs font-bold text-mauve">Hecho con cariño ✨</span>
+              </div>
+              <video
+                id="detail-video"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="Video especial del día"
+                class="w-full max-h-[460px] rounded-[18px] bg-plum object-contain"
+              ></video>
+              <figcaption class="pt-3 text-center text-xs sm:text-sm font-semibold text-mauve">Un pedacito de un momento especial, guardado aquí para ti 💜</figcaption>
+            </div>
+          </div>
+        </figure>
+
+        <!-- Área de Mensaje / Carta Personal -->
+        <div id="detail-message-box" class="rounded-[20px] bg-cream/90 border border-plum/5 p-6 sm:p-8 flex-1">
+          <div id="detail-message" class="text-plum text-base sm:text-lg leading-relaxed whitespace-pre-line font-normal">
+            Aquí va tu mensaje...
+          </div>
+        </div>
+
+        <!-- Pie de la tarjeta con navegación Anterior / Siguiente -->
+        <div class="mt-8 pt-6 border-t border-plum/10 flex items-center justify-between gap-3">
+          <button
+            id="prev-day-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-pastelLavender/50 hover:bg-pastelLavender text-plum font-bold text-sm transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            <span>←</span>
+            <span id="prev-day-text">Día anterior</span>
+          </button>
+
+          <button
+            id="next-day-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-pastelRose/60 hover:bg-pastelRose text-plum font-bold text-sm transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            <span id="next-day-text">Día siguiente</span>
+            <span>→</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== VISTA 3: MODO EDITOR / PERSONALIZACIÓN ==================== -->
+    <section id="editor-view" class="hidden view-transition flex-1 flex flex-col max-w-4xl mx-auto w-full">
+      <div class="bg-white/95 backdrop-blur-md rounded-[24px] p-6 sm:p-8 shadow-soft border border-white">
+        <!-- Cabecera del Editor -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-plum/10">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-pastelPeach text-plum text-xs font-bold mb-2">
+              ✏️ Modo Personalización
+            </span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-plum">
+              Edita tus mensajes y sorpresas
+            </h2>
+            <p class="text-sm text-mauve mt-1">
+              Escribe aquí tus dedicatorias para cada día. Cuando termines, descarga el archivo HTML listo para subir y compartir.
+            </p>
+          </div>
+          <button
+            id="close-editor-btn"
+            type="button"
+            class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-pastelLavender/70 hover:bg-pastelLavender text-plum font-bold text-sm transition-all cursor-pointer"
+          >
+            <span>✓ Listo y volver</span>
+          </button>
+        </div>
+
+        <!-- Opción de Vista Previa de todos los días -->
+        <div class="mt-6 p-4 rounded-2xl bg-pastelMint/45 border border-pastelMint flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-plum text-sm">Desbloquear todos los días temporalmente (Vista Previa)</p>
+            <p class="text-xs text-mauve">Actívalo para probar cómo se ven los 10 días hoy mismo. El archivo descargado respetará las fechas reales.</p>
+          </div>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="preview-unlock-toggle" type="checkbox" class="w-5 h-5 accent-plum rounded cursor-pointer" />
+            <span class="text-sm font-bold text-plum">Ver todo abierto</span>
+          </label>
+        </div>
+
+        <!-- Configuración General -->
+        <div class="mt-6 space-y-4">
+          <h3 class="font-heading text-lg font-bold text-plum">1. Encabezado principal</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="edit-main-title" class="block text-xs font-bold text-mauve uppercase tracking-wider mb-1.5">
+                Título principal
+              </label>
+              <input
+                id="edit-main-title"
+                type="text"
+                class="w-full px-4 py-3 rounded-2xl bg-cream border border-plum/10 text-plum font-semibold focus:outline-none focus:ring-2 focus:ring-plum/30"
+              />
+            </div>
+            <div>
+              <label for="edit-main-subtitle" class="block text-xs font-bold text-mauve uppercase tracking-wider mb-1.5">
+                Subtítulo de bienvenida
+              </label>
+              <input
+                id="edit-main-subtitle"
+                type="text"
+                class="w-full px-4 py-3 rounded-2xl bg-cream border border-plum/10 text-plum focus:outline-none focus:ring-2 focus:ring-plum/30"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Selector de Día para Editar -->
+        <div class="mt-8">
+          <h3 class="font-heading text-lg font-bold text-plum mb-3">2. Selecciona un día para editar (1 al 10 de diciembre)</h3>
+          <div id="editor-day-tabs" class="flex flex-wrap gap-2 mb-5">
+            <!-- Botones del 1 al 10 -->
+          </div>
+
+          <!-- Formulario del día seleccionado -->
+          <div class="rounded-[22px] bg-cream p-5 sm:p-6 border border-plum/10 space-y-4">
+            <div class="flex items-center justify-between">
+              <span id="editor-selected-badge" class="px-3.5 py-1 rounded-full bg-pastelLavender text-plum font-bold text-xs">
+                Editando: 1 de Diciembre
+              </span>
+              <span class="text-xs text-mauve">Se guarda automáticamente en tu navegador</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+              <div>
+                <label for="edit-day-emoji" class="block text-xs font-bold text-mauve uppercase tracking-wider mb-1.5">
+                  Ícono / Emoji
+                </label>
+                <input
+                  id="edit-day-emoji"
+                  type="text"
+                  maxlength="6"
+                  placeholder="🌷"
+                  class="w-full px-4 py-3 rounded-2xl bg-white border border-plum/10 text-center text-xl focus:outline-none focus:ring-2 focus:ring-plum/30"
+                />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="edit-day-title" class="block text-xs font-bold text-mauve uppercase tracking-wider mb-1.5">
+                  Título del día
+                </label>
+                <input
+                  id="edit-day-title"
+                  type="text"
+                  placeholder="Ej. Día 1: Donde todo comenzó..."
+                  class="w-full px-4 py-3 rounded-2xl bg-white border border-plum/10 text-plum font-semibold focus:outline-none focus:ring-2 focus:ring-plum/30"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="edit-day-image" class="block text-xs font-bold text-mauve uppercase tracking-wider mb-1.5">
+                Ruta o URL de imagen o foto (opcional)
+              </label>
+              <input
+                id="edit-day-image"
+                type="text"
+                placeholder="recuerdos/foto-dia-2.jpg o https://ejemplo.com/foto.jpg"
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-plum/10 text-plum text-sm focus:outline-none focus:ring-2 focus:ring-plum/30"
+              />
+            </div>
+
+            <div>
+              <label for="edit-day-video" class="block text-xs font-bold text-mauve uppercase tracking-wider mb-1.5">
+                Ruta o URL de video (opcional)
+              </label>
+              <input
+                id="edit-day-video"
+                type="text"
+                placeholder="VID_20250816_205323.mp4 o recuerdos/video-dia-2.mp4"
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-plum/10 text-plum text-sm focus:outline-none focus:ring-2 focus:ring-plum/30"
+              />
+              <p class="text-xs text-mauve mt-1.5">Guarda el archivo junto al HTML o en una subcarpeta y escribe su ruta. Puedes usar una foto, un video o ambos.</p>
+            </div>
+
+            <div>
+              <label for="edit-day-message" class="block text-xs font-bold text-mauve uppercase tracking-wider mb-1.5">
+                Tu mensaje / dedicatoria para este día
+              </label>
+              <textarea
+                id="edit-day-message"
+                rows="6"
+                placeholder="Escribe aquí tus palabras bonitas para este día..."
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-plum/10 text-plum leading-relaxed focus:outline-none focus:ring-2 focus:ring-plum/30"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="mt-8 pt-6 border-t border-plum/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <button
+            id="reset-defaults-btn"
+            type="button"
+            class="px-4 py-3 rounded-2xl bg-pastelRose/50 hover:bg-pastelRose text-plum font-bold text-xs sm:text-sm transition-all cursor-pointer"
+          >
+            ↺ Restablecer textos de ejemplo
+          </button>
+
+          <button
+            id="download-data-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-plum hover:bg-plum/90 text-white font-bold text-sm shadow-soft transition-all cursor-pointer"
+          >
+            <span>⬇️</span>
+            <span>Descargar configuración (JSON)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="assets/js/data.js">
+    /* ==========================================================================
+       DATOS CONFIGURABLES (Se actualizan automáticamente al exportar el HTML)
+       ========================================================================== */
+    const DEFAULT_APP_DATA = /*__APP_DATA_START__*/{
+      mainTitle: "Cuenta regresiva para tu cumpleaños ✨",
+      mainSubtitle: "Cada día hasta el 10 de diciembre guarda un pequeño detalle escrito especialmente para ti.",
+      days: [
+        {
+          day: 1,
+          dateLabel: "1 de Diciembre",
+          emoji: "🌷",
+          themeBg: "bg-pastelLavender",
+          title: "Día 1 • El comienzo de nuestra cuenta regresiva",
+          imageUrl: "",
+          message: "Hoy empieza diciembre y con él la cuenta regresiva para celebrar a una de mis personas favoritas en el mundo.\n\n[Escribe aquí tu mensaje descriptivo del Día 1: cómo empezó todo, por qué este mes es especial o lo que significa celebrar su vida.]"
+        },
+        {
+          day: 2,
+          dateLabel: "2 de Diciembre",
+          emoji: "☁️",
+          themeBg: "bg-pastelRose",
+          title: "Día 2 • Lo que más admiro de ti",
+          imageUrl: "",
+          message: "Cada persona tiene una luz propia, y la tuya ilumina cualquier lugar al que llegas.\n\n[Espacio reservado para escribir tus palabras bonitas del Día 2. Puedes editarlo desde el botón 'Personalizar textos y días' abajo.]"
+        },
+        {
+          day: 3,
+          dateLabel: "3 de Diciembre",
+          emoji: "🍓",
+          themeBg: "bg-pastelMint",
+          title: "Día 3 • Pequeños momentos inolvidables",
+          imageUrl: "",
+          message: "A veces los recuerdos más bonitos nacen de los momentos más sencillos y espontáneos.\n\n[Aquí puedes contar una anécdota linda o agregar la URL de una foto especial en el editor.]"
+        },
+        {
+          day: 4,
+          dateLabel: "4 de Diciembre",
+          emoji: "🧸",
+          themeBg: "bg-pastelPeach",
+          title: "Día 4 • Razones para sonreír hoy",
+          imageUrl: "",
+          message: "Ya vamos por el cuarto día de diciembre, y cada día falta menos para festejar en grande.\n\n[Escribe aquí tu dedicatoria personal para el Día 4.]"
+        },
+        {
+          day: 5,
+          dateLabel: "5 de Diciembre",
+          emoji: "🌸",
+          themeBg: "bg-pastelButter",
+          title: "Día 5 • ¡Mitad del camino!",
+          imageUrl: "",
+          message: "Llegamos a la mitad de esta cuenta regresiva de 10 días. Solo faltan 5 días para el 10 de diciembre.\n\n[Espacio listo para tu mensaje del Día 5.]"
+        },
+        {
+          day: 6,
+          dateLabel: "6 de Diciembre",
+          emoji: "💌",
+          themeBg: "bg-pastelLavender",
+          title: "Día 6 • Una carta breve para ti",
+          imageUrl: "",
+          message: "Quería tomarme un momento hoy para recordarte lo valiosa y especial que eres.\n\n[Escribe aquí tu carta o pensamiento del Día 6.]"
+        },
+        {
+          day: 7,
+          dateLabel: "7 de Diciembre",
+          emoji: "🦋",
+          themeBg: "bg-pastelMint",
+          title: "Día 7 • Tus sueños y todo lo que viene",
+          imageUrl: "",
+          message: "Se acerca un nuevo año de vida lleno de oportunidades, metas y aventuras por cumplir.\n\n[Escribe aquí tus buenos deseos para su próximo año.]"
+        },
+        {
+          day: 8,
+          dateLabel: "8 de Diciembre",
+          emoji: "✨",
+          themeBg: "bg-pastelRose",
+          title: "Día 8 • Solo faltan dos días",
+          imageUrl: "",
+          message: "La emoción ya se siente en el aire: pasado mañana celebramos tu cumpleaños.\n\n[Espacio para tu mensaje del Día 8.]"
+        },
+        {
+          day: 9,
+          dateLabel: "9 de Diciembre",
+          emoji: "🎀",
+          themeBg: "bg-pastelPeach",
+          title: "Día 9 • La víspera de tu gran día",
+          imageUrl: "",
+          message: "Mañana es 10 de diciembre. Hoy es el último día de espera antes de celebrar tu vida como te mereces.\n\n[Escribe aquí unas palabras especiales de víspera para el Día 9.]"
+        },
+        {
+          day: 10,
+          dateLabel: "10 de Diciembre",
+          emoji: "🎂",
+          themeBg: "bg-pastelButter",
+          title: "¡Feliz Cumpleaños! 10 de Diciembre 🎂✨",
+          imageUrl: "",
+          message: "¡Llegó el gran día! Hoy celebramos tu vida, tu sonrisa y todo lo maravilloso que eres.\n\n[Aquí puedes escribir tu carta principal de cumpleaños para el 10 de diciembre. ¡Disfruta este día tan especial!]"
+        }
+      ]
+    }/*__APP_DATA_END__*/;
+
+    const STORAGE_KEY = 'birthday_countdown_2026_data_v1';
+    const TARGET_YEAR = 2026;
+    const TARGET_MONTH = 11; // Diciembre (0-indexado: 11 = Diciembre)
+    const BIRTHDAY_DAY = 10;
+
+    let appData = loadAppData();
+    let previewUnlockAll = false;
+    let currentDetailDay = 1;
+    let currentEditingDay = 1;
+    let isPlayingMelody = false;
+    let melodyTimers = [];
+
+    /* ==========================================================================
+       INICIALIZACIÓN Y PERSISTENCIA
+       ========================================================================== */
+    function loadAppData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.days) && parsed.days.length === 10) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('No se pudo leer localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_APP_DATA));
+    }
+
+    function saveAppData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        console.warn('No se pudo guardar en localStorage:', e);
+      }
+    }
+
+    /* ==========================================================================
+       LÓGICA DE FECHAS Y BLOQUEO POR DÍA (1 al 10 de Diciembre 2026)
+       ========================================================================== */
+    function isDayUnlocked(dayNumber) {
+      if (previewUnlockAll) return true;
+      const now = new Date();
+      // Fecha de desbloqueo: 00:00:00 del día correspondiente de diciembre de 2026
+      const unlockDate = new Date(TARGET_YEAR, TARGET_MONTH, dayNumber, 0, 0, 0);
+      return now >= unlockDate;
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const birthdayDate = new Date(TARGET_YEAR, TARGET_MONTH, BIRTHDAY_DAY, 0, 0, 0);
+      const diff = birthdayDate - now;
+
+      const boxesEl = document.getElementById('countdown-boxes');
+      const arrivedEl = document.getElementById('birthday-arrived-banner');
+      const unlockedCount = appData.days.filter((item) => isDayUnlocked(item.day)).length;
+      const progressLabel = document.getElementById('countdown-progress-label');
+      const progressBar = document.getElementById('countdown-progress-bar');
+      const progressTrack = document.getElementById('countdown-progress-track');
+
+      progressLabel.textContent = `${unlockedCount} de 10`;
+      progressBar.style.width = `${unlockedCount * 10}%`;
+      progressTrack.setAttribute('aria-valuenow', String(unlockedCount));
+
+      if (diff <= 0) {
+        boxesEl.classList.add('hidden');
+        arrivedEl.classList.remove('hidden');
+        return;
+      }
+
+      boxesEl.classList.remove('hidden');
+      arrivedEl.classList.add('hidden');
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    /* ==========================================================================
+       NOTIFICACIONES TOAST AMIGABLES
+       ========================================================================== */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'px-5 py-3 rounded-full bg-plum text-white text-xs sm:text-sm font-semibold shadow-lg text-center transition-all duration-300 opacity-0 translate-y-2';
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    /* ==========================================================================
+       RENDERIZADO DEL CALENDARIO (10 TARJETAS)
+       ========================================================================== */
+    function renderCalendar() {
+      document.getElementById('main-header-title').textContent = appData.mainTitle;
+      document.getElementById('main-header-subtitle').textContent = appData.mainSubtitle;
+
+      const badge = document.getElementById('creator-badge');
+      if (previewUnlockAll) {
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const grid = document.getElementById('days-grid');
+      grid.innerHTML = '';
+
+      appData.days.forEach((item) => {
+        const unlocked = isDayUnlocked(item.day);
+        const isDay10 = item.day === 10;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+
+        // El día 10 ocupa todo el ancho en pantallas medianas/grandes como tarjeta final destacada
+        const spanClasses = isDay10 ? 'sm:col-span-2 lg:col-span-3' : '';
+
+        if (unlocked) {
+          card.className = `${spanClasses} group text-left rounded-[24px] p-6 transition-all duration-300 shadow-soft hover:shadow-cardHover hover:-translate-y-1 border-2 border-white cursor-pointer relative overflow-hidden ${
+            isDay10
+              ? 'bg-gradient-to-r from-pastelRose/90 via-pastelButter/90 to-pastelLavender/90'
+              : `${item.themeBg}/80 hover:${item.themeBg}`
+          }`;
+        } else {
+          card.className = `${spanClasses} text-left rounded-[24px] p-6 transition-all duration-300 shadow-soft border border-plum/5 bg-white/65 backdrop-blur-sm opacity-85 hover:opacity-95 cursor-pointer relative overflow-hidden`;
+        }
+
+        if (isDay10) {
+          card.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-[20px] bg-white/90 flex items-center justify-center text-3xl shadow-soft shrink-0">
+                  ${unlocked ? item.emoji : '🔒'}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="px-3 py-0.5 rounded-full bg-white/90 text-plum text-xs font-extrabold">
+                      10 de Diciembre • Gran Final
+                    </span>
+                    <span class="px-3 py-0.5 rounded-full ${unlocked ? 'bg-plum text-white' : 'bg-plum/10 text-mauve'} text-xs font-bold">
+                      ${unlocked ? '¡Disponible! ✨' : 'Bloqueado hasta el 10 dic'}
+                    </span>
+                  </div>
+                  <h2 class="font-heading text-xl sm:text-2xl font-bold text-plum">
+                    ${unlocked ? escapeHtml(item.title) : '10 de Diciembre • ¡Feliz Cumpleaños! 🎂'}
+                  </h2>
+                  <p class="text-sm text-mauve mt-0.5">
+                    ${unlocked ? 'Haz clic para abrir tu sorpresa especial de cumpleaños' : 'Un regalo especial te espera cuando llegue tu día'}
+                  </p>
+                </div>
+              </div>
+              <div class="self-end sm:self-center">
+                <span class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-plum font-bold text-sm shadow-soft group-hover:translate-x-1 transition-transform">
+                  ${unlocked ? 'Abrir sorpresa →' : '🔒 Esperando fecha'}
+                </span>
+              </div>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-white/90 flex items-center justify-center text-2xl shadow-soft">
+                ${unlocked ? item.emoji : '🔒'}
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                unlocked
+                  ? 'bg-white/90 text-plum shadow-sm'
+                  : 'bg-plum/5 text-mauve'
+              }">
+                ${unlocked ? 'Disponible ✨' : 'Bloqueado'}
+              </span>
+            </div>
+
+            <p class="text-xs font-extrabold uppercase tracking-wider text-mauve mb-1">
+              ${item.dateLabel}
+            </p>
+            <h2 class="font-heading text-lg sm:text-xl font-bold text-plum line-clamp-2 mb-3">
+              ${unlocked ? escapeHtml(item.title) : `Sorpresa del ${item.dateLabel}`}
+            </h2>
+
+            <div class="flex items-center justify-between pt-3 border-t border-plum/5 text-xs font-bold text-plum">
+              <span>${unlocked ? 'Leer mensaje' : `Se abre el ${item.day} de dic`}</span>
+              <span class="group-hover:translate-x-1 transition-transform">${unlocked ? 'Abrir →' : '🌷'}</span>
+            </div>
+          `;
+        }
+
+        card.addEventListener('click', () => {
+          if (unlocked) {
+            openDayView(item.day);
+          } else {
+            card.classList.remove('animate-shake');
+            void card.offsetWidth; // Reiniciar animación CSS
+            card.classList.add('animate-shake');
+            showToast(`¡Aún no! Este recuerdo se desbloquea el ${item.day} de diciembre 🌷`);
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       NAVEGACIÓN ENTRE VISTAS
+       ========================================================================== */
+    function switchView(viewId) {
+      ['calendar-view', 'day-detail-view', 'editor-view'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (id === viewId) {
+          el.classList.remove('hidden');
+          el.classList.remove('view-transition');
+          void el.offsetWidth;
+          el.classList.add('view-transition');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openDayView(dayNumber) {
+      currentDetailDay = dayNumber;
+      const item = appData.days.find((d) => d.day === dayNumber);
+      if (!item) return;
+
+      // Detener música si estaba sonando de otra visita
+      stopBirthdayMelody();
+
+      // Actualizar badges y colores
+      const datePill = document.getElementById('detail-date-pill');
+      datePill.textContent = item.dateLabel;
+      datePill.className = `px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-plum shadow-soft ${item.themeBg}`;
+
+      const emojiBadge = document.getElementById('detail-emoji-badge');
+      emojiBadge.textContent = item.emoji || '✨';
+      emojiBadge.className = `w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-[22px] ${item.themeBg} flex items-center justify-center text-3xl sm:text-4xl shadow-soft mb-4`;
+
+      document.getElementById('detail-day-label').textContent = `Día ${item.day} de 10`;
+      document.getElementById('detail-title').textContent = item.title;
+      document.getElementById('detail-message').textContent = item.message;
+
+      // Imagen opcional
+      const imgWrapper = document.getElementById('detail-image-wrapper');
+      const imgEl = document.getElementById('detail-image');
+      if (item.imageUrl && item.imageUrl.trim() !== '') {
+        imgEl.src = item.imageUrl.trim();
+        imgEl.onerror = () => {
+          imgWrapper.classList.add('hidden');
+        };
+        imgWrapper.classList.remove('hidden');
+      } else {
+        imgWrapper.classList.add('hidden');
+        imgEl.src = '';
+      }
+
+      // Cabecera especial del Día 10 + Confeti
+      const day10Header = document.getElementById('day10-special-header');
+      if (dayNumber === 10) {
+        day10Header.classList.remove('hidden');
+        launchConfetti();
+      } else {
+        day10Header.classList.add('hidden');
+      }
+
+      // Botones Anterior / Siguiente
+      const prevBtn = document.getElementById('prev-day-btn');
+      const nextBtn = document.getElementById('next-day-btn');
+
+      if (dayNumber > 1) {
+        prevBtn.disabled = false;
+        document.getElementById('prev-day-text').textContent = `Día ${dayNumber - 1}`;
+        prevBtn.onclick = () => openDayView(dayNumber - 1);
+      } else {
+        prevBtn.disabled = true;
+        document.getElementById('prev-day-text').textContent = 'Inicio';
+      }
+
+      if (dayNumber < 10) {
+        const nextUnlocked = isDayUnlocked(dayNumber + 1);
+        nextBtn.disabled = false;
+        document.getElementById('next-day-text').textContent = nextUnlocked
+          ? `Día ${dayNumber + 1}`
+          : `Día ${dayNumber + 1} 🔒`;
+        nextBtn.onclick = () => {
+          if (isDayUnlocked(dayNumber + 1)) {
+            openDayView(dayNumber + 1);
+          } else {
+            showToast(`¡Aún no! El Día ${dayNumber + 1} se desbloquea el ${dayNumber + 1} de diciembre 🌷`);
+          }
+        };
+      } else {
+        nextBtn.disabled = true;
+        document.getElementById('next-day-text').textContent = '¡Gran Final! 🎂';
+      }
+
+      switchView('day-detail-view');
+    }
+
+    /* ==========================================================================
+       MODO EDITOR Y EXPORTACIÓN A HTML INDEPENDIENTE
+       ========================================================================== */
+    function openEditorView() {
+      document.getElementById('edit-main-title').value = appData.mainTitle;
+      document.getElementById('edit-main-subtitle').value = appData.mainSubtitle;
+      document.getElementById('preview-unlock-toggle').checked = previewUnlockAll;
+
+      renderEditorTabs();
+      loadDayIntoEditor(currentEditingDay);
+      switchView('editor-view');
+    }
+
+    function renderEditorTabs() {
+      const tabsContainer = document.getElementById('editor-day-tabs');
+      tabsContainer.innerHTML = '';
+
+      appData.days.forEach((d) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const active = d.day === currentEditingDay;
+        btn.className = `px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+          active
+            ? 'bg-plum text-white shadow-soft'
+            : 'bg-cream hover:bg-pastelLavender/60 text-plum border border-plum/10'
+        }`;
+        btn.textContent = `${d.emoji} Día ${d.day}`;
+        btn.addEventListener('click', () => {
+          currentEditingDay = d.day;
+          renderEditorTabs();
+          loadDayIntoEditor(d.day);
+        });
+        tabsContainer.appendChild(btn);
+      });
+    }
+
+    function loadDayIntoEditor(dayNumber) {
+      const item = appData.days.find((d) => d.day === dayNumber);
+      if (!item) return;
+
+      document.getElementById('editor-selected-badge').textContent = `Editando: ${item.dateLabel}`;
+      document.getElementById('edit-day-emoji').value = item.emoji;
+      document.getElementById('edit-day-title').value = item.title;
+      document.getElementById('edit-day-image').value = item.imageUrl || '';
+      document.getElementById('edit-day-message').value = item.message;
+    }
+
+    function setupEditorListeners() {
+      document.getElementById('edit-main-title').addEventListener('input', (e) => {
+        appData.mainTitle = e.target.value;
+        saveAppData();
+      });
+
+      document.getElementById('edit-main-subtitle').addEventListener('input', (e) => {
+        appData.mainSubtitle = e.target.value;
+        saveAppData();
+      });
+
+      document.getElementById('preview-unlock-toggle').addEventListener('change', (e) => {
+        previewUnlockAll = e.target.checked;
+        updateCountdown();
+        renderCalendar();
+        showToast(
+          previewUnlockAll
+            ? 'Vista previa activada: puedes abrir todos los días ✨'
+            : 'Vista previa desactivada: se respetan las fechas reales 🗓️'
+        );
+      });
+
+      document.getElementById('edit-day-emoji').addEventListener('input', (e) => {
+        const item = appData.days.find((d) => d.day === currentEditingDay);
+        if (item) {
+          item.emoji = e.target.value || '✨';
+          saveAppData();
+          renderEditorTabs();
+        }
+      });
+
+      document.getElementById('edit-day-title').addEventListener('input', (e) => {
+        const item = appData.days.find((d) => d.day === currentEditingDay);
+        if (item) {
+          item.title = e.target.value;
+          saveAppData();
+        }
+      });
+
+      document.getElementById('edit-day-image').addEventListener('input', (e) => {
+        const item = appData.days.find((d) => d.day === currentEditingDay);
+        if (item) {
+          item.imageUrl = e.target.value;
+          saveAppData();
+        }
+      });
+
+      document.getElementById('edit-day-message').addEventListener('input', (e) => {
+        const item = appData.days.find((d) => d.day === currentEditingDay);
+        if (item) {
+          item.message = e.target.value;
+          saveAppData();
+        }
+      });
+
+      document.getElementById('reset-defaults-btn').addEventListener('click', () => {
+        appData = JSON.parse(JSON.stringify(DEFAULT_APP_DATA));
+        saveAppData();
+        openEditorView();
+        showToast('Textos restablecidos a los valores originales 🌷');
+      });
+
+      document.getElementById('download-html-btn').addEventListener('click', exportStandaloneHtml);
+    }
+
+    function exportStandaloneHtml() {
+      try {
+        // Obtener el HTML completo actual e inyectar el objeto appData personalizado
+        let htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const serializedData = JSON.stringify(appData, null, 2);
+        const markerRegex = /\/\*__APP_DATA_START__\*\/[\s\S]*?\/\*__APP_DATA_END__\*\//;
+
+        if (!markerRegex.test(htmlContent)) {
+          showToast('No se pudo preparar el archivo para descarga.');
+          return;
+        }
+
+        htmlContent = htmlContent.replace(
+          markerRegex,
+          `/*__APP_DATA_START__*/${serializedData}/*__APP_DATA_END__*/`
+        );
+
+        // Asegurar que las vistas vuelvan a su estado inicial limpio en el HTML descargado
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cuenta-regresiva-cumpleanos.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast('¡Archivo descargado! Listo para subir y compartir 🎉');
+      } catch (err) {
+        console.error(err);
+        showToast('Ocurrió un error al generar el archivo.');
+      }
+    }
+
+    /* ==========================================================================
+       MELODÍA DE CAJA MUSICAL ("CUMPLEAÑOS FELIZ") CON WEB AUDIO API
+       ========================================================================== */
+    function playBirthdayMelody() {
+      if (isPlayingMelody) {
+        stopBirthdayMelody();
+        return;
+      }
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        showToast('Tu navegador no soporta audio sintetizado.');
+        return;
+      }
+
+      const ctx = new AudioCtx();
+      isPlayingMelody = true;
+      document.getElementById('melody-icon').textContent = '⏸️';
+      document.getElementById('melody-label').textContent = 'Detener melodía';
+
+      // Notas de "Cumpleaños Feliz" en Do Mayor (frecuencias en Hz y duración en segundos)
+      const notes = [
+        { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 1.0 },
+        { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.0 },
+        { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 523.25, d: 0.6 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.5 }, { f: 329.63, d: 0.5 }, { f: 293.66, d: 0.9 },
+        { f: 466.16, d: 0.35 }, { f: 466.16, d: 0.25 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.2 }
+      ];
+
+      let currentTime = ctx.currentTime + 0.05;
+      notes.forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(n.f, currentTime);
+
+        gain.gain.setValueAtTime(0.001, currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.18, currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, currentTime + n.d * 0.95);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(currentTime);
+        osc.stop(currentTime + n.d);
+        currentTime += n.d + 0.04;
+      });
+
+      const totalMs = (currentTime - ctx.currentTime) * 1000;
+      const timer = setTimeout(() => {
+        stopBirthdayMelody();
+        ctx.close();
+      }, totalMs);
+      melodyTimers.push({ timer, ctx });
+    }
+
+    function stopBirthdayMelody() {
+      isPlayingMelody = false;
+      melodyTimers.forEach((item) => {
+        clearTimeout(item.timer);
+        if (item.ctx && item.ctx.state !== 'closed') {
+          item.ctx.close().catch(() => {});
+        }
+      });
+      melodyTimers = [];
+      const iconEl = document.getElementById('melody-icon');
+      const labelEl = document.getElementById('melody-label');
+      if (iconEl) iconEl.textContent = '🎵';
+      if (labelEl) labelEl.textContent = 'Escuchar melodía de cumpleaños';
+    }
+
+    /* ==========================================================================
+       ANIMACIÓN DE CONFETI PASTEL EN CANVAS (DÍA 10)
+       ========================================================================== */
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pastelPalette = ['#E8DFF5', '#FCE1E4', '#DCF5EC', '#FFE5D9', '#FCF4DD', '#F6C6D0', '#C9B6E4'];
+      const pieces = Array.from({ length: 95 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: pastelPalette[Math.floor(Math.random() * pastelPalette.length)],
+        speedY: Math.random() * 2.5 + 1.8,
+        speedX: Math.random() * 2 - 1,
+        angle: Math.random() * 360,
+        spin: Math.random() * 6 - 3
+      }));
+
+      let frame = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+
+        pieces.forEach((p) => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+
+          if (p.y < canvas.height + 20) active = true;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 3);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        frame++;
+        if (active && frame < 320) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      requestAnimationFrame(animateConfetti);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    /* ==========================================================================
+       ARRANQUE DE LA APLICACIÓN
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      renderCalendar();
+      setupEditorListeners();
+
+      document.getElementById('back-to-calendar-btn').addEventListener('click', () => {
+        stopBirthdayMelody();
+        renderCalendar();
+        switchView('calendar-view');
+      });
+
+      document.getElementById('open-editor-btn').addEventListener('click', openEditorView);
+
+      document.getElementById('close-editor-btn').addEventListener('click', () => {
+        renderCalendar();
+        switchView('calendar-view');
+      });
+
+      document.getElementById('play-melody-btn').addEventListener('click', playBirthdayMelody);
+      document.getElementById('trigger-confetti-btn').addEventListener('click', launchConfetti);
+
+      window.addEventListener('resize', () => {
+        const canvas = document.getElementById('confetti-canvas');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+    });
+  </script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/countdown.js"></script>
+  <script src="assets/js/calendar.js"></script>
+  <script src="assets/js/editor.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

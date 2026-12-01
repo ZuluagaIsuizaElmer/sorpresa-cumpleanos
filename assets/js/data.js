@@ -1,0 +1,18 @@
+window.BirthdayData = {
+  defaultAppData: {
+    mainTitle: 'Cuenta regresiva para tu cumpleaños ✨',
+    mainSubtitle: 'Cada día hasta el 10 de diciembre guarda un pequeño detalle escrito especialmente para ti.',
+    days: [
+      { day: 1, dateLabel: '1 de Diciembre', emoji: '🌷', themeBg: 'bg-pastelLavender', title: 'Día 1 • El comienzo de nuestra cuenta regresiva', imageUrl: '', videoUrl: 'VID_20250816_205323.mp4', message: 'Holi, pequeña. Espero que te guste este pequeño detalle. Ese video fue cuando fuimos al cine a ver una película que querías ver, y me gustó mucho, aunque también estaba mirándote a ti. Te quiero mucho, pequeña, ¿vale? Día tras día estaré mostrando mis momentos favoritos. 💕💖💗💓💞❤️🩷💜💘💕💖💗💓💞❤️🩷💜💘💕💖💗💓💞❤️🩷💜💘' },
+      { day: 2, dateLabel: '2 de Diciembre', emoji: '☁️', themeBg: 'bg-pastelRose', title: 'Día 2 • Lo que más admiro de ti', imageUrl: '', videoUrl: '', message: "Cada persona tiene una luz propia, y la tuya ilumina cualquier lugar al que llegas.\n\n[Espacio reservado para escribir tus palabras bonitas del Día 2. Puedes editarlo desde el botón 'Personalizar textos y días' abajo.]" },
+      { day: 3, dateLabel: '3 de Diciembre', emoji: '🍓', themeBg: 'bg-pastelMint', title: 'Día 3 • Pequeños momentos inolvidables', imageUrl: '', videoUrl: '', message: 'A veces los recuerdos más bonitos nacen de los momentos más sencillos y espontáneos.\n\n[Aquí puedes contar una anécdota linda o agregar la URL de una foto especial en el editor.]' },
+      { day: 4, dateLabel: '4 de Diciembre', emoji: '🧸', themeBg: 'bg-pastelPeach', title: 'Día 4 • Razones para sonreír hoy', imageUrl: '', videoUrl: '', message: 'Ya vamos por el cuarto día de diciembre, y cada día falta menos para festejar en grande.\n\n[Escribe aquí tu dedicatoria personal para el Día 4.]' },
+      { day: 5, dateLabel: '5 de Diciembre', emoji: '🌸', themeBg: 'bg-pastelButter', title: 'Día 5 • ¡Mitad del camino!', imageUrl: '', videoUrl: '', message: 'Llegamos a la mitad de esta cuenta regresiva de 10 días. Solo faltan 5 días para el 10 de diciembre.\n\n[Espacio listo para tu mensaje del Día 5.]' },
+      { day: 6, dateLabel: '6 de Diciembre', emoji: '💌', themeBg: 'bg-pastelLavender', title: 'Día 6 • Una carta breve para ti', imageUrl: '', videoUrl: '', message: 'Quería tomarme un momento hoy para recordarte lo valiosa y especial que eres.\n\n[Escribe aquí tu carta o pensamiento del Día 6.]' },
+      { day: 7, dateLabel: '7 de Diciembre', emoji: '🦋', themeBg: 'bg-pastelMint', title: 'Día 7 • Tus sueños y todo lo que viene', imageUrl: '', videoUrl: '', message: 'Se acerca un nuevo año de vida lleno de oportunidades, metas y aventuras por cumplir.\n\n[Escribe aquí tus buenos deseos para su próximo año.]' },
+      { day: 8, dateLabel: '8 de Diciembre', emoji: '✨', themeBg: 'bg-pastelRose', title: 'Día 8 • Solo faltan dos días', imageUrl: '', videoUrl: '', message: 'La emoción ya se siente en el aire: pasado mañana celebramos tu cumpleaños.\n\n[Espacio para tu mensaje del Día 8.]' },
+      { day: 9, dateLabel: '9 de Diciembre', emoji: '🎀', themeBg: 'bg-pastelPeach', title: 'Día 9 • La víspera de tu gran día', imageUrl: '', videoUrl: '', message: 'Mañana es 10 de diciembre. Hoy es el último día de espera antes de celebrar tu vida como te mereces.\n\n[Escribe aquí unas palabras especiales de víspera para el Día 9.]' },
+      { day: 10, dateLabel: '10 de Diciembre', emoji: '🎂', themeBg: 'bg-pastelButter', title: '¡Feliz Cumpleaños! 10 de Diciembre 🎂✨', imageUrl: '', videoUrl: '', message: '¡Llegó el gran día! Hoy celebramos tu vida, tu sonrisa y todo lo maravilloso que eres.\n\n[Aquí puedes escribir tu carta principal de cumpleaños para el 10 de diciembre. ¡Disfruta este día tan especial!]' }
+    ]
+  }
+};
