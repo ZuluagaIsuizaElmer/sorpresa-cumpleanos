@@ -1,4 +1,5 @@
 const APP_STORAGE_KEY = 'birthday_countdown_2026_data_v1';
+const PREVIOUS_DAY_2_MESSAGE = "Cada persona tiene una luz propia, y la tuya ilumina cualquier lugar al que llegas.\n\n[Espacio reservado para escribir tus palabras bonitas del Día 2. Puedes editarlo desde el botón 'Personalizar textos y días' abajo.]";
 
 function loadAppData() {
   const defaultData = JSON.parse(JSON.stringify(window.BirthdayData.defaultAppData));
@@ -12,9 +13,18 @@ function loadAppData() {
           ...parsed,
           days: defaultData.days.map((defaultDay) => {
             const savedDay = parsed.days.find((day) => day.day === defaultDay.day);
-            return savedDay
-              ? { ...defaultDay, ...savedDay, videoUrl: savedDay.videoUrl ?? defaultDay.videoUrl }
-              : defaultDay;
+            if (!savedDay) return defaultDay;
+            const mergedDay = {
+              ...defaultDay,
+              ...savedDay,
+              imageUrl: savedDay.imageUrl || defaultDay.imageUrl,
+              imageCaption: savedDay.imageCaption || defaultDay.imageCaption,
+              videoUrl: savedDay.videoUrl ?? defaultDay.videoUrl
+            };
+            if (defaultDay.day === 2 && savedDay.message === PREVIOUS_DAY_2_MESSAGE) {
+              mergedDay.message = defaultDay.message;
+            }
+            return mergedDay;
           })
         };
       }

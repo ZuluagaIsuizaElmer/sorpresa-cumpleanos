@@ -178,18 +178,6 @@
           </h2>
         </div>
 
-        <!-- Marco de Foto Opcional (se oculta limpiamente si no hay URL) -->
-        <figure id="detail-image-wrapper" class="hidden mb-8">
-          <div class="rounded-[22px] overflow-hidden bg-cream p-2 sm:p-3 border border-plum/10 shadow-soft">
-            <img
-              id="detail-image"
-              src=""
-              alt="Recuerdo especial del día"
-              class="w-full max-h-[420px] object-cover rounded-[16px]"
-            />
-          </div>
-        </figure>
-
         <!-- Marco decorativo para recuerdos en video -->
         <figure id="detail-video-wrapper" class="hidden mb-8">
           <div class="rounded-[26px] bg-gradient-to-br from-pastelRose via-pastelLavender to-pastelButter p-1 shadow-soft">
@@ -211,12 +199,67 @@
           </div>
         </figure>
 
+        <!-- Minijuego exclusivo del Día 2 -->
+        <section id="flower-game-wrapper" class="hidden mb-8" aria-label="Minijuego para recoger flores">
+          <div class="rounded-[26px] bg-gradient-to-br from-pastelRose via-pastelLavender to-pastelButter p-1 shadow-soft">
+            <div class="rounded-[23px] bg-white/95 p-4 sm:p-6">
+              <div class="text-center mb-4">
+                <span class="inline-flex items-center gap-2 rounded-full bg-pastelRose/70 px-3 py-1.5 text-xs font-extrabold text-plum">🌷 Un ramo para ti 🌷</span>
+                <h3 class="font-heading text-xl sm:text-2xl font-bold text-plum mt-3">¡Atrapa las flores!</h3>
+                <p class="text-sm text-mauve mt-1">Cada flor vale 3 puntos. ¡Llega a 100 para ganar!</p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+                <div class="rounded-2xl bg-pastelLavender/60 px-2 py-2">
+                  <p class="text-[11px] font-bold text-mauve">PUNTOS</p>
+                  <p class="font-heading text-lg font-bold text-plum"><span id="flower-game-score">0</span><span class="text-sm font-semibold text-mauve"> / 100</span></p>
+                </div>
+                <div class="rounded-2xl bg-pastelRose/60 px-2 py-2">
+                  <p class="text-[11px] font-bold text-mauve">TIEMPO</p>
+                  <p id="flower-game-time" class="font-heading text-lg font-bold text-plum">0 s</p>
+                </div>
+                <div class="rounded-2xl bg-pastelMint/70 px-2 py-2">
+                  <p class="text-[11px] font-bold text-mauve">RITMO</p>
+                  <p id="flower-game-speed" class="font-heading text-lg font-bold text-plum">Suave</p>
+                </div>
+              </div>
+
+              <div id="flower-game-progress-track" class="h-2.5 rounded-full bg-pastelLavender/70 overflow-hidden mb-3" role="progressbar" aria-label="Progreso hacia la meta de 100 puntos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="flower-game-progress" class="h-full w-0 rounded-full bg-gradient-to-r from-pastelRose to-pastelPeach transition-all duration-200"></div>
+              </div>
+
+              <canvas id="flower-game-canvas" width="720" height="360" class="flower-game-canvas block w-full rounded-[18px] border border-plum/10" role="img" aria-label="Juego: mueve a la chica rulosa con lentes para recoger las flores que caen"></canvas>
+              <p id="flower-game-status" class="min-h-12 flex items-center justify-center text-center text-sm font-semibold text-plum px-2" role="status" aria-live="polite">Toca «Empezar» y ayúdala a recoger flores 🌼</p>
+
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="flower-game-left" type="button" class="flower-game-control inline-flex items-center gap-2 rounded-full bg-pastelLavender px-4 py-2.5 text-sm font-bold text-plum shadow-soft hover:bg-pastelLavender/80" aria-label="Mover a la izquierda"><span aria-hidden="true">←</span><span>Izquierda</span></button>
+                <button id="flower-game-start" type="button" class="inline-flex items-center gap-2 rounded-full bg-plum px-5 py-2.5 text-sm font-bold text-white shadow-soft transition hover:bg-plum/90 disabled:cursor-not-allowed disabled:opacity-70">🌷 Empezar</button>
+                <button id="flower-game-right" type="button" class="flower-game-control inline-flex items-center gap-2 rounded-full bg-pastelLavender px-4 py-2.5 text-sm font-bold text-plum shadow-soft hover:bg-pastelLavender/80" aria-label="Mover a la derecha"><span>Derecha</span><span aria-hidden="true">→</span></button>
+              </div>
+              <p class="text-center text-xs text-mauve mt-3">Muévete con ← → o A / D; en celular mantén presionadas las flechas 💐</p>
+            </div>
+          </div>
+        </section>
+
         <!-- Área de Mensaje / Carta Personal -->
         <div id="detail-message-box" class="rounded-[20px] bg-cream/90 border border-plum/5 p-6 sm:p-8 flex-1">
           <div id="detail-message" class="text-plum text-base sm:text-lg leading-relaxed whitespace-pre-line font-normal">
             Aquí va tu mensaje...
           </div>
         </div>
+
+        <!-- Foto del día, debajo de su mensaje -->
+        <figure id="detail-image-wrapper" class="hidden mt-6 mb-8">
+          <div class="rounded-[22px] overflow-hidden bg-cream p-2 sm:p-3 border border-plum/10 shadow-soft">
+            <img
+              id="detail-image"
+              src=""
+              alt="Recuerdo especial del día"
+              class="w-full max-h-[420px] object-cover rounded-[16px]"
+            />
+          </div>
+          <figcaption id="detail-image-caption" class="hidden pt-3 text-center text-sm sm:text-base font-semibold text-mauve"></figcaption>
+        </figure>
 
         <!-- Pie de la tarjeta con navegación Anterior / Siguiente -->
         <div class="mt-8 pt-6 border-t border-plum/10 flex items-center justify-between gap-3">
@@ -1140,6 +1183,7 @@
   <script src="assets/js/calendar.js"></script>
   <script src="assets/js/editor.js"></script>
   <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/flower-game.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

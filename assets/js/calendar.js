@@ -38,6 +38,7 @@ function renderCalendar() {
 
 function switchView(viewId) {
   if (viewId !== 'day-detail-view') {
+    window.stopFlowerGame?.();
     document.getElementById('detail-video').pause();
   }
   ['calendar-view', 'day-detail-view', 'editor-view'].forEach((id) => {
@@ -84,17 +85,28 @@ function openDayView(dayNumber) {
 
   const imageWrapper = document.getElementById('detail-image-wrapper');
   const image = document.getElementById('detail-image');
+  const imageCaption = document.getElementById('detail-image-caption');
   if (item.imageUrl && item.imageUrl.trim()) {
     image.src = item.imageUrl.trim();
     image.onerror = () => imageWrapper.classList.add('hidden');
     imageWrapper.classList.remove('hidden');
+    imageCaption.textContent = item.imageCaption || '';
+    imageCaption.classList.toggle('hidden', !item.imageCaption);
   } else {
     imageWrapper.classList.add('hidden');
     image.src = '';
+    imageCaption.textContent = '';
+    imageCaption.classList.add('hidden');
   }
 
   document.getElementById('day10-special-header').classList.toggle('hidden', dayNumber !== 10);
   if (dayNumber === 10) launchConfetti();
+  updateDayNavigation(dayNumber);
+  switchView('day-detail-view');
+  window.setFlowerGameVisibility?.(dayNumber === 2);
+}
+
+function updateDayNavigation(dayNumber) {
   const prev = document.getElementById('prev-day-btn');
   const next = document.getElementById('next-day-btn');
   prev.disabled = dayNumber === 1;
@@ -106,5 +118,4 @@ function openDayView(dayNumber) {
     if (isDayUnlocked(dayNumber + 1)) openDayView(dayNumber + 1);
     else showToast(`¡Aún no! El Día ${dayNumber + 1} se desbloquea el ${dayNumber + 1} de diciembre 🌷`);
   };
-  switchView('day-detail-view');
 }

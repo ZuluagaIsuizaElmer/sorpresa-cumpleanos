@@ -1,0 +1,127 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const vm = require('node:vm');
+
+function createUnlockContext(search, fixedNow = new Date(2026, 11, 1, 23, 8).getTime()) {
+  let currentNow = fixedNow;
+  class FixedDate extends Date {
+    constructor(...args) {
+      super(...(args.length ? args : [currentNow]));
+    }
+  }
+  const context = {
+    window: { location: { search } },
+    localStorage: { getItem: () => null },
+    URLSearchParams,
+    Date: FixedDate,
+    console,
+    setNow: (timestamp) => { currentNow = timestamp; }
+  };
+  const dataScript = fs.readFileSync(path.join(__dirname, '../assets/js/data.js'), 'utf8');
+  const stateScript = fs.readFileSync(path.join(__dirname, '../assets/js/state.js'), 'utf8');
+  vm.runInNewContext(dataScript, context);
+  vm.runInNewContext(stateScript, context);
+  return context;
+}
+
+function startAppWithSearch(search, fixedNow = new Date(2026, 11, 1, 23, 8).getTime()) {
+  const context = createUnlockContext(search, fixedNow);
+  let onReady;
+  let intervalCallback;
+  let currentView = 'calendar-view';
+  context.calendarRenderCount = 0;
+  context.refreshedNavigationDay = undefined;
+  context.window.addEventListener = (event, callback) => {
+    if (event === 'DOMContentLoaded') onReady = callback;
+  };
+  context.window.setInterval = (callback) => { intervalCallback = callback; };
+  context.document = {
+    getElementById: (id) => ({
+      addEventListener: () => {},
+      classList: { contains: (className) => className === 'hidden' && id !== currentView }
+    })
+  };
+  context.updateCountdown = () => {};
+  context.renderCalendar = () => { context.calendarRenderCount += 1; };
+  context.setupEditorListeners = () => {};
+  context.openDayView = (day) => { context.openedDay = day; };
+  context.updateDayNavigation = (day) => { context.refreshedNavigationDay = day; };
+  context.openEditorView = () => {};
+  context.playBirthdayMelody = () => {};
+  context.launchConfetti = () => {};
+  const appScript = fs.readFileSync(path.join(__dirname, '../assets/js/app.js'), 'utf8');
+  vm.runInNewContext(appScript, context);
+  onReady();
+  context.setVisibleView = (view) => { currentView = view; };
+  context.tick = () => intervalCallback();
+  return context;
+}
+
+test('actualiza el mensaje provisional del Día 2 y conserva las demás personalizaciones', () => {
+  const context = { window: {}, localStorage: { getItem: () => null }, console };
+  const dataScript = fs.readFileSync(path.join(__dirname, '../assets/js/data.js'), 'utf8');
+  const stateScript = fs.readFileSync(path.join(__dirname, '../assets/js/state.js'), 'utf8');
+  vm.runInNewContext(dataScript, context);
+
+  const savedData = JSON.parse(JSON.stringify(context.window.BirthdayData.defaultAppData));
+  savedData.days[0].message = 'Dedicatoria personalizada del Día 1';
+  savedData.days[1].message = "Cada persona tiene una luz propia, y la tuya ilumina cualquier lugar al que llegas.\n\n[Espacio reservado para escribir tus palabras bonitas del Día 2. Puedes editarlo desde el botón 'Personalizar textos y días' abajo.]";
+  context.localStorage = { getItem: () => JSON.stringify(savedData) };
+  vm.runInNewContext(stateScript, context);
+
+  const loadedDays = context.window.BirthdayApp.data.days;
+  assert.equal(loadedDays[1].message, context.window.BirthdayData.defaultAppData.days[1].message);
+  assert.equal(loadedDays[0].message, 'Dedicatoria personalizada del Día 1');
+});
+
+test('recupera la foto y su descripción del Día 2 aunque los datos guardados no las incluyan', () => {
+  const context = { window: {}, localStorage: { getItem: () => null }, console };
+  const dataScript = fs.readFileSync(path.join(__dirname, '../assets/js/data.js'), 'utf8');
+  const stateScript = fs.readFileSync(path.join(__dirname, '../assets/js/state.js'), 'utf8');
+  vm.runInNewContext(dataScript, context);
+
+  const savedData = JSON.parse(JSON.stringify(context.window.BirthdayData.defaultAppData));
+  savedData.days[1].imageUrl = '';
+  delete savedData.days[1].imageCaption;
+  context.localStorage = { getItem: () => JSON.stringify(savedData) };
+  vm.runInNewContext(stateScript, context);
+
+  const dayTwo = context.window.BirthdayApp.data.days[1];
+  assert.equal(dayTwo.imageUrl, 'IMG_20261110_184707.jpg');
+  assert.equal(dayTwo.imageCaption, 'mi pequeña jugando =)');
+  assert.equal(fs.existsSync(path.join(__dirname, '..', dayTwo.imageUrl)), true);
+});
+
+test('el parámetro de vista previa no salta el desbloqueo por fecha', () => {
+  const previewContext = createUnlockContext('?previewDay=2');
+  assert.equal(previewContext.isDayUnlocked(2), false);
+  assert.equal(previewContext.isDayUnlocked(3), false);
+
+  const tomorrowContext = createUnlockContext('?previewDay=2', new Date(2026, 11, 2, 0, 0).getTime());
+  assert.equal(tomorrowContext.isDayUnlocked(2), true);
+});
+
+test('la vista previa no abre directamente el detalle del día indicado', () => {
+  const previewContext = startAppWithSearch('?previewDay=2');
+  assert.equal(previewContext.openedDay, undefined);
+
+  const normalContext = startAppWithSearch('');
+  assert.equal(normalContext.openedDay, undefined);
+});
+
+test('actualiza la vista activa al llegar el día de desbloqueo', () => {
+  const context = startAppWithSearch('');
+  context.setNow(new Date(2026, 11, 2, 0, 0).getTime());
+  context.tick();
+
+  assert.equal(context.isDayUnlocked(2), true);
+  assert.equal(context.calendarRenderCount, 2);
+
+  const detailContext = startAppWithSearch('', new Date(2026, 11, 1, 23, 8).getTime());
+  detailContext.setVisibleView('day-detail-view');
+  detailContext.setNow(new Date(2026, 11, 2, 0, 0).getTime());
+  detailContext.tick();
+  assert.equal(detailContext.refreshedNavigationDay, 1);
+});

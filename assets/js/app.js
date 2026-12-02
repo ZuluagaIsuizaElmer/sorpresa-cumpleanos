@@ -1,8 +1,25 @@
 window.addEventListener('DOMContentLoaded', () => {
   updateCountdown();
-  window.setInterval(updateCountdown, 1000);
   renderCalendar();
   setupEditorListeners();
+
+  const localDateKey = () => {
+    const now = new Date();
+    return `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+  };
+  let currentDateKey = localDateKey();
+  window.setInterval(() => {
+    updateCountdown();
+    const nextDateKey = localDateKey();
+    if (nextDateKey === currentDateKey) return;
+    currentDateKey = nextDateKey;
+
+    const calendarView = document.getElementById('calendar-view');
+    if (!calendarView.classList.contains('hidden')) renderCalendar();
+
+    const detailView = document.getElementById('day-detail-view');
+    if (!detailView.classList.contains('hidden')) updateDayNavigation(window.BirthdayApp.currentDetailDay);
+  }, 1000);
 
   document.getElementById('back-to-calendar-btn').addEventListener('click', () => {
     stopBirthdayMelody();

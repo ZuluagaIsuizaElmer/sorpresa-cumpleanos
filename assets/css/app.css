@@ -55,3 +55,15 @@ h1, h2, h3, .font-heading {
   pointer-events: none;
   z-index: 40;
 }
+
+.flower-game-canvas {
+  aspect-ratio: 2 / 1;
+  background: linear-gradient(180deg, #F5EEFF 0%, #FFF5F7 72%, #DDF3E7 72%, #E8F7EA 100%);
+  touch-action: none;
+}
+
+.flower-game-control {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
