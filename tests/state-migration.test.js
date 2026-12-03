@@ -94,6 +94,26 @@ test('recupera la foto y su descripción del Día 2 aunque los datos guardados n
   assert.equal(fs.existsSync(path.join(__dirname, '..', dayTwo.imageUrl)), true);
 });
 
+test('actualiza el título y la dedicatoria provisionales del Día 3 y agrega el video predeterminado', () => {
+  const context = { window: {}, localStorage: { getItem: () => null }, console };
+  const dataScript = fs.readFileSync(path.join(__dirname, '../assets/js/data.js'), 'utf8');
+  const stateScript = fs.readFileSync(path.join(__dirname, '../assets/js/state.js'), 'utf8');
+  vm.runInNewContext(dataScript, context);
+
+  const savedData = JSON.parse(JSON.stringify(context.window.BirthdayData.defaultAppData));
+  savedData.days[2].title = 'Día 3 • Pequeños momentos inolvidables';
+  savedData.days[2].message = 'A veces los recuerdos más bonitos nacen de los momentos más sencillos y espontáneos.\n\n[Aquí puedes contar una anécdota linda o agregar la URL de una foto especial en el editor.]';
+  savedData.days[2].videoUrl = '';
+  context.localStorage = { getItem: () => JSON.stringify(savedData) };
+  vm.runInNewContext(stateScript, context);
+
+  const dayThree = context.window.BirthdayApp.data.days[2];
+  assert.equal(dayThree.title, 'Día 3 • Escena que te dedico con cariño');
+  assert.match(dayThree.message, /Pequeña hermosa/);
+  assert.equal(dayThree.videoUrl, 'TxrAlex_video_no_watermark.mp4');
+  assert.equal(fs.existsSync(path.join(__dirname, '..', dayThree.videoUrl)), true);
+});
+
 test('el parámetro de vista previa no salta el desbloqueo por fecha', () => {
   const previewContext = createUnlockContext('?previewDay=2');
   assert.equal(previewContext.isDayUnlocked(2), false);

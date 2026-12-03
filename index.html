@@ -178,27 +178,6 @@
           </h2>
         </div>
 
-        <!-- Marco decorativo para recuerdos en video -->
-        <figure id="detail-video-wrapper" class="hidden mb-8">
-          <div class="rounded-[26px] bg-gradient-to-br from-pastelRose via-pastelLavender to-pastelButter p-1 shadow-soft">
-            <div class="rounded-[23px] bg-white/95 p-3 sm:p-4">
-              <div class="flex items-center justify-between gap-3 px-1 pb-3">
-                <span class="inline-flex items-center gap-2 rounded-full bg-pastelLavender/70 px-3 py-1.5 text-xs font-extrabold text-plum">🎞️ Un recuerdo para ti</span>
-                <span class="text-xs font-bold text-mauve">Hecho con cariño ✨</span>
-              </div>
-              <video
-                id="detail-video"
-                controls
-                playsinline
-                preload="metadata"
-                aria-label="Video especial del día"
-                class="w-full max-h-[460px] rounded-[18px] bg-plum object-contain"
-              ></video>
-              <figcaption class="pt-3 text-center text-xs sm:text-sm font-semibold text-mauve">Un pedacito de un momento especial, guardado aquí para ti 💜</figcaption>
-            </div>
-          </div>
-        </figure>
-
         <!-- Minijuego exclusivo del Día 2 -->
         <section id="flower-game-wrapper" class="hidden mb-8" aria-label="Minijuego para recoger flores">
           <div class="rounded-[26px] bg-gradient-to-br from-pastelRose via-pastelLavender to-pastelButter p-1 shadow-soft">
@@ -247,6 +226,27 @@
             Aquí va tu mensaje...
           </div>
         </div>
+
+        <!-- Video decorado debajo de la dedicatoria -->
+        <figure id="detail-video-wrapper" class="hidden mt-6 mb-8">
+          <div class="rounded-[26px] bg-gradient-to-br from-pastelRose via-pastelLavender to-pastelButter p-1 shadow-soft">
+            <div class="rounded-[23px] bg-white/95 p-3 sm:p-4">
+              <div class="flex items-center justify-between gap-3 px-1 pb-3">
+                <span class="inline-flex items-center gap-2 rounded-full bg-pastelLavender/70 px-3 py-1.5 text-xs font-extrabold text-plum">🎞️ Un recuerdo para ti</span>
+                <span class="text-xs font-bold text-mauve">Hecho con cariño ✨</span>
+              </div>
+              <video
+                id="detail-video"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="Video especial del día"
+                class="w-full max-h-[460px] rounded-[18px] bg-plum object-contain"
+              ></video>
+              <figcaption class="pt-3 text-center text-xs sm:text-sm font-semibold text-mauve">Un pedacito de un momento especial, guardado aquí para ti 💜</figcaption>
+            </div>
+          </div>
+        </figure>
 
         <!-- Foto del día, debajo de su mensaje -->
         <figure id="detail-image-wrapper" class="hidden mt-6 mb-8">

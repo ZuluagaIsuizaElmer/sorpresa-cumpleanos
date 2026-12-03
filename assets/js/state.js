@@ -1,5 +1,7 @@
 const APP_STORAGE_KEY = 'birthday_countdown_2026_data_v1';
 const PREVIOUS_DAY_2_MESSAGE = "Cada persona tiene una luz propia, y la tuya ilumina cualquier lugar al que llegas.\n\n[Espacio reservado para escribir tus palabras bonitas del Día 2. Puedes editarlo desde el botón 'Personalizar textos y días' abajo.]";
+const PREVIOUS_DAY_3_TITLE = 'Día 3 • Pequeños momentos inolvidables';
+const PREVIOUS_DAY_3_MESSAGE = 'A veces los recuerdos más bonitos nacen de los momentos más sencillos y espontáneos.\n\n[Aquí puedes contar una anécdota linda o agregar la URL de una foto especial en el editor.]';
 
 function loadAppData() {
   const defaultData = JSON.parse(JSON.stringify(window.BirthdayData.defaultAppData));
@@ -23,6 +25,11 @@ function loadAppData() {
             };
             if (defaultDay.day === 2 && savedDay.message === PREVIOUS_DAY_2_MESSAGE) {
               mergedDay.message = defaultDay.message;
+            }
+            if (defaultDay.day === 3) {
+              if (savedDay.title === PREVIOUS_DAY_3_TITLE) mergedDay.title = defaultDay.title;
+              if (savedDay.message === PREVIOUS_DAY_3_MESSAGE) mergedDay.message = defaultDay.message;
+              if (!savedDay.videoUrl) mergedDay.videoUrl = defaultDay.videoUrl;
             }
             return mergedDay;
           })
