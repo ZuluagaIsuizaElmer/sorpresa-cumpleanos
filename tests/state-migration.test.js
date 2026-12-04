@@ -40,7 +40,9 @@ function startAppWithSearch(search, fixedNow = new Date(2026, 11, 1, 23, 8).getT
   context.document = {
     getElementById: (id) => ({
       addEventListener: () => {},
-      classList: { contains: (className) => className === 'hidden' && id !== currentView }
+      classList: {
+        contains: (className) => className === 'hidden' && id !== currentView
+      }
     })
   };
   context.updateCountdown = () => {};
@@ -138,11 +140,46 @@ test('añade la dedicatoria nueva al Día 4 sin perder su mensaje previo ni pers
   assert.equal(customContext.window.BirthdayApp.data.days[3].message, 'Dedicatoria personalizada del Día 4');
 });
 
+test('actualiza el mensaje provisional del Día 5 y conserva el collage con sus fotos', () => {
+  const context = { window: {}, localStorage: { getItem: () => null }, console };
+  const dataScript = fs.readFileSync(path.join(__dirname, '../assets/js/data.js'), 'utf8');
+  const stateScript = fs.readFileSync(path.join(__dirname, '../assets/js/state.js'), 'utf8');
+  vm.runInNewContext(dataScript, context);
+
+  const savedData = JSON.parse(JSON.stringify(context.window.BirthdayData.defaultAppData));
+  savedData.days[4].message = 'Llegamos a la mitad de esta cuenta regresiva de 10 días. Solo faltan 5 días para el 10 de diciembre.\n\n[Espacio listo para tu mensaje del Día 5.]';
+  context.localStorage = { getItem: () => JSON.stringify(savedData) };
+  vm.runInNewContext(stateScript, context);
+
+  const dayFive = context.window.BirthdayApp.data.days[4];
+  assert.match(dayFive.message, /Mi querida Vale, no quería esperar/);
+  assert.equal(dayFive.collageImages.length, 3);
+  dayFive.collageImages.forEach((imagePath) => {
+    assert.equal(fs.existsSync(path.join(__dirname, '..', imagePath)), true);
+  });
+
+  const customContext = { window: {}, localStorage: { getItem: () => null }, console };
+  vm.runInNewContext(dataScript, customContext);
+  const customData = JSON.parse(JSON.stringify(customContext.window.BirthdayData.defaultAppData));
+  customData.days[4].message = 'Dedicatoria personalizada del Día 5';
+  customContext.localStorage = { getItem: () => JSON.stringify(customData) };
+  vm.runInNewContext(stateScript, customContext);
+  assert.equal(customContext.window.BirthdayApp.data.days[4].message, 'Dedicatoria personalizada del Día 5');
+});
+
 test('el parámetro previewDay no adelanta el desbloqueo del calendario', () => {
   const previewContext = createUnlockContext('?previewDay=3', new Date(2026, 11, 2, 23, 8).getTime());
   assert.equal(previewContext.isDayUnlocked(2), true);
   assert.equal(previewContext.isDayUnlocked(3), false);
   assert.equal(previewContext.isDayUnlocked(4), false);
+});
+
+test('el Día 5 permanece bloqueado hasta la medianoche local del 5 de diciembre', () => {
+  const context = createUnlockContext('', new Date(2026, 11, 4, 23, 59).getTime());
+  assert.equal(context.isDayUnlocked(5), false);
+
+  context.setNow(new Date(2026, 11, 5, 0, 0).getTime());
+  assert.equal(context.isDayUnlocked(5), true);
 });
 
 test('actualiza la vista activa al llegar el día de desbloqueo', () => {

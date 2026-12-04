@@ -3,6 +3,7 @@ const PREVIOUS_DAY_2_MESSAGE = "Cada persona tiene una luz propia, y la tuya ilu
 const PREVIOUS_DAY_3_TITLE = 'Día 3 • Pequeños momentos inolvidables';
 const PREVIOUS_DAY_3_MESSAGE = 'A veces los recuerdos más bonitos nacen de los momentos más sencillos y espontáneos.\n\n[Aquí puedes contar una anécdota linda o agregar la URL de una foto especial en el editor.]';
 const PREVIOUS_DAY_4_MESSAGE = 'Ya vamos por el cuarto día de diciembre, y cada día falta menos para festejar en grande.\n\n[Escribe aquí tu dedicatoria personal para el Día 4.]';
+const PREVIOUS_DAY_5_MESSAGE = 'Llegamos a la mitad de esta cuenta regresiva de 10 días. Solo faltan 5 días para el 10 de diciembre.\n\n[Espacio listo para tu mensaje del Día 5.]';
 
 function loadAppData() {
   const defaultData = JSON.parse(JSON.stringify(window.BirthdayData.defaultAppData));
@@ -33,6 +34,9 @@ function loadAppData() {
               if (!savedDay.videoUrl) mergedDay.videoUrl = defaultDay.videoUrl;
             }
             if (defaultDay.day === 4 && savedDay.message === PREVIOUS_DAY_4_MESSAGE) {
+              mergedDay.message = defaultDay.message;
+            }
+            if (defaultDay.day === 5 && savedDay.message === PREVIOUS_DAY_5_MESSAGE) {
               mergedDay.message = defaultDay.message;
             }
             return mergedDay;

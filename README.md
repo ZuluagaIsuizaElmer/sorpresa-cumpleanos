@@ -29,3 +29,7 @@ La chica se mueve con las flechas del teclado o A/D; en celular puedes mantener 
 ## Sorpresa del Día 4
 
 Debajo de la dedicatoria del Día 4 aparece el botón «Apretá aquí». La sorpresa muestra un mensaje en una pantalla oscura animada; se vuelve al detalle con «Volver al Día 4» o con la tecla Escape.
+
+## Collage del Día 5
+
+La dedicatoria del Día 5 incluye un collage adaptable con las capturas guardadas en los archivos del proyecto. Mantén esas imágenes junto al HTML para que se muestren correctamente.

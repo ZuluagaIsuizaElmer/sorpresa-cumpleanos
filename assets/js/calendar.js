@@ -36,6 +36,30 @@ function renderCalendar() {
   });
 }
 
+function renderDayFivePhotoCollage(item) {
+  const wrapper = document.getElementById('day-five-photo-collage-wrapper');
+  const collage = document.getElementById('day-five-photo-collage');
+  const images = item.day === 5 && Array.isArray(item.collageImages) ? item.collageImages : [];
+  collage.replaceChildren();
+  wrapper.classList.toggle('hidden', images.length === 0);
+
+  images.forEach((imagePath, index) => {
+    const frame = document.createElement('figure');
+    frame.className = `day-five-collage-frame day-five-collage-frame--${index + 1}`;
+
+    const image = document.createElement('img');
+    image.className = 'day-five-collage-image';
+    image.src = imagePath;
+    image.alt = 'Un recuerdo de nuestra videollamada';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.onerror = () => frame.classList.add('hidden');
+
+    frame.appendChild(image);
+    collage.appendChild(frame);
+  });
+}
+
 function switchView(viewId) {
   if (viewId !== 'day-detail-view') {
     window.stopFlowerGame?.();
@@ -70,6 +94,7 @@ function openDayView(dayNumber) {
   document.getElementById('detail-day-label').textContent = `Día ${item.day} de 10`;
   document.getElementById('detail-title').textContent = item.title;
   document.getElementById('detail-message').textContent = item.message;
+  renderDayFivePhotoCollage(item);
   setDayFourSurpriseVisibility(dayNumber);
 
   const videoWrapper = document.getElementById('detail-video-wrapper');
