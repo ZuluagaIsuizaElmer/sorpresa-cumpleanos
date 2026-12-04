@@ -2,6 +2,7 @@ window.addEventListener('DOMContentLoaded', () => {
   updateCountdown();
   renderCalendar();
   setupEditorListeners();
+  setupDayFourSurprise();
 
   const localDateKey = () => {
     const now = new Date();

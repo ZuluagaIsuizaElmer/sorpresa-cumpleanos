@@ -70,6 +70,7 @@ function openDayView(dayNumber) {
   document.getElementById('detail-day-label').textContent = `Día ${item.day} de 10`;
   document.getElementById('detail-title').textContent = item.title;
   document.getElementById('detail-message').textContent = item.message;
+  setDayFourSurpriseVisibility(dayNumber);
 
   const videoWrapper = document.getElementById('detail-video-wrapper');
   const video = document.getElementById('detail-video');

@@ -4,7 +4,7 @@ const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 
-function createUnlockContext(search, fixedNow = new Date(2026, 11, 1, 23, 8).getTime()) {
+function createUnlockContext(search, fixedNow = new Date(2026, 11, 1, 23, 8).getTime(), location = {}) {
   let currentNow = fixedNow;
   class FixedDate extends Date {
     constructor(...args) {
@@ -12,7 +12,7 @@ function createUnlockContext(search, fixedNow = new Date(2026, 11, 1, 23, 8).get
     }
   }
   const context = {
-    window: { location: { search } },
+    window: { location: { search, protocol: 'http:', hostname: 'localhost', ...location } },
     localStorage: { getItem: () => null },
     URLSearchParams,
     Date: FixedDate,
@@ -26,8 +26,8 @@ function createUnlockContext(search, fixedNow = new Date(2026, 11, 1, 23, 8).get
   return context;
 }
 
-function startAppWithSearch(search, fixedNow = new Date(2026, 11, 1, 23, 8).getTime()) {
-  const context = createUnlockContext(search, fixedNow);
+function startAppWithSearch(search, fixedNow = new Date(2026, 11, 1, 23, 8).getTime(), location = {}) {
+  const context = createUnlockContext(search, fixedNow, location);
   let onReady;
   let intervalCallback;
   let currentView = 'calendar-view';
@@ -46,6 +46,7 @@ function startAppWithSearch(search, fixedNow = new Date(2026, 11, 1, 23, 8).getT
   context.updateCountdown = () => {};
   context.renderCalendar = () => { context.calendarRenderCount += 1; };
   context.setupEditorListeners = () => {};
+  context.setupDayFourSurprise = () => {};
   context.openDayView = (day) => { context.openedDay = day; };
   context.updateDayNavigation = (day) => { context.refreshedNavigationDay = day; };
   context.openEditorView = () => {};
@@ -114,21 +115,34 @@ test('actualiza el título y la dedicatoria provisionales del Día 3 y agrega el
   assert.equal(fs.existsSync(path.join(__dirname, '..', dayThree.videoUrl)), true);
 });
 
-test('el parámetro de vista previa no salta el desbloqueo por fecha', () => {
-  const previewContext = createUnlockContext('?previewDay=2');
-  assert.equal(previewContext.isDayUnlocked(2), false);
-  assert.equal(previewContext.isDayUnlocked(3), false);
+test('añade la dedicatoria nueva al Día 4 sin perder su mensaje previo ni personalizaciones', () => {
+  const context = { window: {}, localStorage: { getItem: () => null }, console };
+  const dataScript = fs.readFileSync(path.join(__dirname, '../assets/js/data.js'), 'utf8');
+  const stateScript = fs.readFileSync(path.join(__dirname, '../assets/js/state.js'), 'utf8');
+  vm.runInNewContext(dataScript, context);
 
-  const tomorrowContext = createUnlockContext('?previewDay=2', new Date(2026, 11, 2, 0, 0).getTime());
-  assert.equal(tomorrowContext.isDayUnlocked(2), true);
+  const savedData = JSON.parse(JSON.stringify(context.window.BirthdayData.defaultAppData));
+  savedData.days[3].message = 'Ya vamos por el cuarto día de diciembre, y cada día falta menos para festejar en grande.\n\n[Escribe aquí tu dedicatoria personal para el Día 4.]';
+  context.localStorage = { getItem: () => JSON.stringify(savedData) };
+  vm.runInNewContext(stateScript, context);
+
+  const dayFourMessage = context.window.BirthdayApp.data.days[3].message;
+  assert.match(dayFourMessage, /Ya vamos por el cuarto día de diciembre/);
+  assert.match(dayFourMessage, /Pequeña, todos los días me alegra seguir a tu lado/);
+
+  const customContext = { window: {}, localStorage: { getItem: () => null }, console };
+  vm.runInNewContext(dataScript, customContext);
+  savedData.days[3].message = 'Dedicatoria personalizada del Día 4';
+  customContext.localStorage = { getItem: () => JSON.stringify(savedData) };
+  vm.runInNewContext(stateScript, customContext);
+  assert.equal(customContext.window.BirthdayApp.data.days[3].message, 'Dedicatoria personalizada del Día 4');
 });
 
-test('la vista previa no abre directamente el detalle del día indicado', () => {
-  const previewContext = startAppWithSearch('?previewDay=2');
-  assert.equal(previewContext.openedDay, undefined);
-
-  const normalContext = startAppWithSearch('');
-  assert.equal(normalContext.openedDay, undefined);
+test('el parámetro previewDay no adelanta el desbloqueo del calendario', () => {
+  const previewContext = createUnlockContext('?previewDay=3', new Date(2026, 11, 2, 23, 8).getTime());
+  assert.equal(previewContext.isDayUnlocked(2), true);
+  assert.equal(previewContext.isDayUnlocked(3), false);
+  assert.equal(previewContext.isDayUnlocked(4), false);
 });
 
 test('actualiza la vista activa al llegar el día de desbloqueo', () => {

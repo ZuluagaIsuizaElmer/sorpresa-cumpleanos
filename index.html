@@ -227,6 +227,15 @@
           </div>
         </div>
 
+        <div id="day-four-surprise-action" class="hidden mt-6 text-center">
+          <p class="text-sm sm:text-base font-semibold text-mauve mb-3">Todavía guardé unas palabras más para ti 💌</p>
+          <button id="open-day-four-surprise-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-plum px-6 py-3 text-sm sm:text-base font-bold text-white shadow-soft transition hover:bg-plum/90 focus:outline-none focus:ring-2 focus:ring-pastelRose focus:ring-offset-2">
+            <span aria-hidden="true">💌</span>
+            <span>Apretá aquí</span>
+            <span aria-hidden="true">✨</span>
+          </button>
+        </div>
+
         <!-- Video decorado debajo de la dedicatoria -->
         <figure id="detail-video-wrapper" class="hidden mt-6 mb-8">
           <div class="rounded-[26px] bg-gradient-to-br from-pastelRose via-pastelLavender to-pastelButter p-1 shadow-soft">
@@ -452,6 +461,20 @@
     </section>
 
   </div>
+
+  <section id="day-four-surprise" class="day-four-surprise hidden fixed inset-0 z-[60] flex min-h-screen items-center justify-center overflow-y-auto bg-black px-6 py-10 text-white" role="dialog" aria-modal="true" aria-labelledby="day-four-surprise-title" aria-hidden="true" tabindex="-1">
+    <div class="w-full max-w-2xl text-center">
+      <div class="mb-8 text-3xl sm:text-4xl" aria-hidden="true">💗 ✨ 💕</div>
+      <h2 id="day-four-surprise-title" class="day-four-surprise__message font-heading text-3xl sm:text-5xl font-bold leading-tight text-white">
+        Sigue así, mi pequeña,<br class="hidden sm:block" /> mi arquitecta y mi persona favorita.
+      </h2>
+      <p class="mt-6 text-lg sm:text-xl text-pink-200" aria-hidden="true">Te quiero muchísimo 💖</p>
+      <button id="close-day-four-surprise-btn" type="button" class="mt-12 inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm sm:text-base font-bold text-white transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-pink-200 focus:ring-offset-2 focus:ring-offset-black">
+        <span aria-hidden="true">←</span>
+        <span>Volver al Día 4</span>
+      </button>
+    </div>
+  </section>
 
   <script src="assets/js/data.js">
     /* ==========================================================================
@@ -1180,6 +1203,7 @@
   </script>
   <script src="assets/js/state.js"></script>
   <script src="assets/js/countdown.js"></script>
+  <script src="assets/js/day-four-surprise.js"></script>
   <script src="assets/js/calendar.js"></script>
   <script src="assets/js/editor.js"></script>
   <script src="assets/js/celebrations.js"></script>

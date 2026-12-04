@@ -67,3 +67,29 @@ h1, h2, h3, .font-heading {
   user-select: none;
   -webkit-user-select: none;
 }
+
+@keyframes fadeToBlack {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes revealSurpriseMessage {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.day-four-surprise:not(.hidden) {
+  animation: fadeToBlack 650ms ease-out both;
+}
+
+.day-four-surprise:not(.hidden) .day-four-surprise__message {
+  animation: revealSurpriseMessage 850ms 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-four-surprise:not(.hidden),
+  .day-four-surprise:not(.hidden) .day-four-surprise__message {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}

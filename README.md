@@ -9,6 +9,7 @@ Abre `index.html` en el navegador. Mantén la carpeta `assets` junto al HTML par
 - `assets/js/data.js`: textos de ejemplo de los diez días.
 - `assets/js/state.js`: estado, fechas, desbloqueo y almacenamiento local.
 - `assets/js/countdown.js`: cuenta regresiva, progreso y notificaciones.
+- `assets/js/day-four-surprise.js`: sorpresa animada exclusiva del Día 4.
 - `assets/js/calendar.js`: calendario y navegación de vistas.
 - `assets/js/editor.js`: personalización y descarga de la configuración en JSON.
 - `assets/js/celebrations.js`: melodía y confeti.
@@ -24,3 +25,7 @@ Cada día admite una foto en `imageUrl` y un video en `videoUrl` dentro de `asse
 ## Minijuego del Día 2
 
 La chica se mueve con las flechas del teclado o A/D; en celular puedes mantener presionados los controles en pantalla. Cada flor suma 3 puntos y se gana al alcanzar 100; las flores caen cada vez más rápido.
+
+## Sorpresa del Día 4
+
+Debajo de la dedicatoria del Día 4 aparece el botón «Apretá aquí». La sorpresa muestra un mensaje en una pantalla oscura animada; se vuelve al detalle con «Volver al Día 4» o con la tecla Escape.
