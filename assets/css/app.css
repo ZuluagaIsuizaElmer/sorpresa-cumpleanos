@@ -104,6 +104,15 @@ h1, h2, h3, .font-heading {
 .day-five-collage-heart--four { right: 7%; bottom: 0; animation-delay: 1.2s; }
 .day-five-collage-heart--five { top: 46%; left: -1%; animation-delay: 1.6s; }
 
+.day-six-video-arrow {
+  animation: pointDown 1.2s ease-in-out infinite;
+}
+
+@keyframes pointDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
 @keyframes floatHeart {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -7px; }
@@ -129,6 +138,10 @@ h1, h2, h3, .font-heading {
 
 @media (prefers-reduced-motion: reduce) {
   .day-five-collage-heart {
+    animation: none;
+  }
+
+  .day-six-video-arrow {
     animation: none;
   }
 

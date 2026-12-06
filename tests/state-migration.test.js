@@ -167,6 +167,41 @@ test('actualiza el mensaje provisional del Día 5 y conserva el collage con sus 
   assert.equal(customContext.window.BirthdayApp.data.days[4].message, 'Dedicatoria personalizada del Día 5');
 });
 
+test('conecta el video del Día 6, migra datos anteriores y conserva mensajes personalizados', () => {
+  const context = { window: {}, localStorage: { getItem: () => null }, console };
+  const dataScript = fs.readFileSync(path.join(__dirname, '../assets/js/data.js'), 'utf8');
+  const stateScript = fs.readFileSync(path.join(__dirname, '../assets/js/state.js'), 'utf8');
+  vm.runInNewContext(dataScript, context);
+
+  const savedData = JSON.parse(JSON.stringify(context.window.BirthdayData.defaultAppData));
+  savedData.days[5].message = 'Quería tomarme un momento hoy para recordarte lo valiosa y especial que eres.\n\n[Escribe aquí tu carta o pensamiento del Día 6.]';
+  savedData.days[5].videoUrl = '';
+  context.localStorage = { getItem: () => JSON.stringify(savedData) };
+  vm.runInNewContext(stateScript, context);
+
+  const daySix = context.window.BirthdayApp.data.days[5];
+  assert.equal(daySix.message, context.window.BirthdayData.defaultAppData.days[5].message);
+  assert.equal(daySix.videoUrl, 'WhatsApp Video 2026-12-05 at 9.07.01 PM.mp4');
+  assert.equal(fs.existsSync(path.join(__dirname, '..', daySix.videoUrl)), true);
+  assert.doesNotMatch(daySix.message, /Escribe aquí/);
+
+  const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  const calendarScript = fs.readFileSync(path.join(__dirname, '../assets/js/calendar.js'), 'utf8');
+  assert.match(html, /id="day-six-video-placeholder-wrapper"/);
+  assert.match(html, /Mejor que te lo explique yo/);
+  assert.match(html, /id="day-six-video"/);
+  assert.doesNotMatch(html, /Aquí irá el video/);
+  assert.match(calendarScript, /day-six-video/);
+
+  const customContext = { window: {}, localStorage: { getItem: () => null }, console };
+  vm.runInNewContext(dataScript, customContext);
+  const customData = JSON.parse(JSON.stringify(customContext.window.BirthdayData.defaultAppData));
+  customData.days[5].message = 'Carta personalizada del Día 6';
+  customContext.localStorage = { getItem: () => JSON.stringify(customData) };
+  vm.runInNewContext(stateScript, customContext);
+  assert.equal(customContext.window.BirthdayApp.data.days[5].message, 'Carta personalizada del Día 6');
+});
+
 test('el parámetro previewDay no adelanta el desbloqueo del calendario', () => {
   const previewContext = createUnlockContext('?previewDay=3', new Date(2026, 11, 2, 23, 8).getTime());
   assert.equal(previewContext.isDayUnlocked(2), true);

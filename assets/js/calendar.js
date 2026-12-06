@@ -64,6 +64,7 @@ function switchView(viewId) {
   if (viewId !== 'day-detail-view') {
     window.stopFlowerGame?.();
     document.getElementById('detail-video').pause();
+    document.getElementById('day-six-video').pause();
   }
   ['calendar-view', 'day-detail-view', 'editor-view'].forEach((id) => {
     const element = document.getElementById(id);
@@ -94,6 +95,14 @@ function openDayView(dayNumber) {
   document.getElementById('detail-day-label').textContent = `Día ${item.day} de 10`;
   document.getElementById('detail-title').textContent = item.title;
   document.getElementById('detail-message').textContent = item.message;
+  const daySixVideoWrapper = document.getElementById('day-six-video-placeholder-wrapper');
+  const daySixVideo = document.getElementById('day-six-video');
+  daySixVideo.pause();
+  daySixVideo.removeAttribute('src');
+  daySixVideo.load();
+  const hasVideo = typeof item.videoUrl === 'string' && item.videoUrl.trim();
+  daySixVideoWrapper.classList.toggle('hidden', dayNumber !== 6 || !hasVideo);
+  if (dayNumber === 6 && hasVideo) daySixVideo.src = item.videoUrl.trim();
   renderDayFivePhotoCollage(item);
   setDayFourSurpriseVisibility(dayNumber);
 
@@ -102,7 +111,7 @@ function openDayView(dayNumber) {
   video.pause();
   video.removeAttribute('src');
   video.load();
-  if (typeof item.videoUrl === 'string' && item.videoUrl.trim()) {
+  if (dayNumber !== 6 && hasVideo) {
     video.src = item.videoUrl.trim();
     videoWrapper.classList.remove('hidden');
   } else {
