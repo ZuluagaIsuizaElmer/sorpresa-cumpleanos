@@ -227,6 +227,42 @@
           </div>
         </div>
 
+        <section id="day-seven-memory-wrapper" class="hidden mt-7 rounded-[26px] bg-gradient-to-br from-pastelMint via-pastelRose to-pastelButter p-1 shadow-soft" aria-label="Sorpresa floral del Día 7">
+          <div class="rounded-[23px] bg-white/95 p-5 text-center sm:p-7">
+            <span class="inline-flex items-center gap-2 rounded-full bg-pastelRose/70 px-4 py-1.5 text-xs font-extrabold text-plum sm:text-sm">🌷 Una de nuestras aventuras 🌷</span>
+            <p class="mt-3 mb-5 font-heading text-lg font-bold text-plum sm:text-xl">Guardé un recuerdo bonito para ti...</p>
+            <button id="day-seven-reveal-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-plum px-6 py-3 text-sm font-bold text-white shadow-soft transition hover:bg-plum/90 focus:outline-none focus:ring-2 focus:ring-pastelRose focus:ring-offset-2 disabled:cursor-wait disabled:opacity-70" aria-controls="day-seven-memory-reveal" aria-expanded="false">
+              <span aria-hidden="true">🌸</span>
+              <span>Haz florecer este recuerdo</span>
+              <span aria-hidden="true">🌼</span>
+            </button>
+            <div id="day-seven-flower-burst" class="day-seven-flower-burst hidden" aria-hidden="true">
+              <span style="--flower-x: -115px; --flower-y: -42px; --flower-delay: 0ms">🌸</span>
+              <span style="--flower-x: -78px; --flower-y: -95px; --flower-delay: 70ms">🌷</span>
+              <span style="--flower-x: -28px; --flower-y: -112px; --flower-delay: 130ms">🌼</span>
+              <span style="--flower-x: 28px; --flower-y: -112px; --flower-delay: 190ms">🌺</span>
+              <span style="--flower-x: 78px; --flower-y: -92px; --flower-delay: 250ms">🌸</span>
+              <span style="--flower-x: 115px; --flower-y: -42px; --flower-delay: 310ms">🌻</span>
+              <span style="--flower-x: -110px; --flower-y: 40px; --flower-delay: 370ms">🌷</span>
+              <span style="--flower-x: -62px; --flower-y: 84px; --flower-delay: 430ms">🌼</span>
+              <span style="--flower-x: 0px; --flower-y: 105px; --flower-delay: 490ms">🌸</span>
+              <span style="--flower-x: 62px; --flower-y: 84px; --flower-delay: 550ms">🌺</span>
+              <span style="--flower-x: 110px; --flower-y: 40px; --flower-delay: 610ms">🌻</span>
+            </div>
+            <div id="day-seven-memory-reveal" class="hidden mt-5" aria-live="polite">
+              <figure class="day-seven-memory-frame mx-auto max-w-2xl rounded-[22px] bg-white p-2 sm:p-3">
+                <div id="day-seven-photo-placeholder" class="flex min-h-56 flex-col items-center justify-center rounded-[17px] bg-gradient-to-br from-pastelMint/70 via-pastelRose/50 to-pastelButter/70 px-5 py-10 text-plum">
+                  <span class="mb-3 text-5xl" aria-hidden="true">🌊🌷</span>
+                  <p class="font-heading text-lg font-bold">Aquí florecerá la foto de nuestra aventura</p>
+                </div>
+                <img id="day-seven-photo" class="hidden mx-auto max-h-[620px] w-full rounded-[17px] object-contain" alt="Un recuerdo de nuestra aventura junto al mar" loading="lazy" decoding="async">
+                <figcaption id="day-seven-photo-caption" class="px-3 py-5 font-heading text-xl font-bold italic leading-relaxed text-plum sm:text-2xl">Viendo lo más hermoso que puedo ver y... al costado, la vista al mar.</figcaption>
+              </figure>
+            </div>
+            <p id="day-seven-reveal-status" class="sr-only" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
         <section id="day-six-video-placeholder-wrapper" class="hidden mt-6 text-center" aria-label="Video especial del Día 6">
           <p class="font-heading text-lg sm:text-xl font-bold text-plum">Mejor que te lo explique yo... 💌</p>
           <div class="day-six-video-arrow my-2 text-4xl font-bold text-mauve" aria-hidden="true">↓</div>
@@ -1242,6 +1278,7 @@
   <script src="assets/js/state.js"></script>
   <script src="assets/js/countdown.js"></script>
   <script src="assets/js/day-four-surprise.js"></script>
+  <script src="assets/js/day-seven-reveal.js"></script>
   <script src="assets/js/calendar.js"></script>
   <script src="assets/js/editor.js"></script>
   <script src="assets/js/celebrations.js"></script>

@@ -63,6 +63,7 @@ function renderDayFivePhotoCollage(item) {
 function switchView(viewId) {
   if (viewId !== 'day-detail-view') {
     window.stopFlowerGame?.();
+    window.resetDaySevenReveal?.();
     document.getElementById('detail-video').pause();
     document.getElementById('day-six-video').pause();
   }
@@ -103,6 +104,7 @@ function openDayView(dayNumber) {
   const hasVideo = typeof item.videoUrl === 'string' && item.videoUrl.trim();
   daySixVideoWrapper.classList.toggle('hidden', dayNumber !== 6 || !hasVideo);
   if (dayNumber === 6 && hasVideo) daySixVideo.src = item.videoUrl.trim();
+  window.setDaySevenRevealVisibility(dayNumber, item);
   renderDayFivePhotoCollage(item);
   setDayFourSurpriseVisibility(dayNumber);
 
@@ -121,7 +123,7 @@ function openDayView(dayNumber) {
   const imageWrapper = document.getElementById('detail-image-wrapper');
   const image = document.getElementById('detail-image');
   const imageCaption = document.getElementById('detail-image-caption');
-  if (item.imageUrl && item.imageUrl.trim()) {
+  if (dayNumber !== 7 && item.imageUrl && item.imageUrl.trim()) {
     image.src = item.imageUrl.trim();
     image.onerror = () => imageWrapper.classList.add('hidden');
     imageWrapper.classList.remove('hidden');

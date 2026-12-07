@@ -49,6 +49,7 @@ function startAppWithSearch(search, fixedNow = new Date(2026, 11, 1, 23, 8).getT
   context.renderCalendar = () => { context.calendarRenderCount += 1; };
   context.setupEditorListeners = () => {};
   context.setupDayFourSurprise = () => {};
+  context.setupDaySevenReveal = () => {};
   context.openDayView = (day) => { context.openedDay = day; };
   context.updateDayNavigation = (day) => { context.refreshedNavigationDay = day; };
   context.openEditorView = () => {};
@@ -200,6 +201,35 @@ test('conecta el video del Día 6, migra datos anteriores y conserva mensajes pe
   customContext.localStorage = { getItem: () => JSON.stringify(customData) };
   vm.runInNewContext(stateScript, customContext);
   assert.equal(customContext.window.BirthdayApp.data.days[5].message, 'Carta personalizada del Día 6');
+});
+
+test('actualiza el mensaje provisional del Día 7 y conserva la frase para la foto y las personalizaciones', () => {
+  const context = { window: {}, localStorage: { getItem: () => null }, console };
+  const dataScript = fs.readFileSync(path.join(__dirname, '../assets/js/data.js'), 'utf8');
+  const stateScript = fs.readFileSync(path.join(__dirname, '../assets/js/state.js'), 'utf8');
+  vm.runInNewContext(dataScript, context);
+
+  const savedData = JSON.parse(JSON.stringify(context.window.BirthdayData.defaultAppData));
+  savedData.days[6].message = 'Se acerca un nuevo año de vida lleno de oportunidades, metas y aventuras por cumplir.\n\n[Escribe aquí tus buenos deseos para su próximo año.]';
+  savedData.days[6].imageUrl = '';
+  savedData.days[6].imageCaption = '';
+  context.localStorage = { getItem: () => JSON.stringify(savedData) };
+  vm.runInNewContext(stateScript, context);
+
+  const daySeven = context.window.BirthdayApp.data.days[6];
+  assert.equal(daySeven.message, context.window.BirthdayData.defaultAppData.days[6].message);
+  assert.equal(daySeven.imageCaption, context.window.BirthdayData.defaultAppData.days[6].imageCaption);
+  assert.equal(daySeven.imageUrl, 'IMG_20261012_150346.jpg');
+  assert.equal(fs.existsSync(path.join(__dirname, '..', daySeven.imageUrl)), true);
+  assert.match(daySeven.message, /mujer hermosa y valiente/);
+
+  const customContext = { window: {}, localStorage: { getItem: () => null }, console };
+  vm.runInNewContext(dataScript, customContext);
+  const customData = JSON.parse(JSON.stringify(customContext.window.BirthdayData.defaultAppData));
+  customData.days[6].message = 'Dedicatoria personalizada del Día 7';
+  customContext.localStorage = { getItem: () => JSON.stringify(customData) };
+  vm.runInNewContext(stateScript, customContext);
+  assert.equal(customContext.window.BirthdayApp.data.days[6].message, 'Dedicatoria personalizada del Día 7');
 });
 
 test('el parámetro previewDay no adelanta el desbloqueo del calendario', () => {
