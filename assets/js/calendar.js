@@ -64,6 +64,7 @@ function switchView(viewId) {
   if (viewId !== 'day-detail-view') {
     window.stopFlowerGame?.();
     window.resetDaySevenReveal?.();
+    window.setDayEightMemoriesVisibility?.(null);
     document.getElementById('detail-video').pause();
     document.getElementById('day-six-video').pause();
   }
@@ -105,6 +106,7 @@ function openDayView(dayNumber) {
   daySixVideoWrapper.classList.toggle('hidden', dayNumber !== 6 || !hasVideo);
   if (dayNumber === 6 && hasVideo) daySixVideo.src = item.videoUrl.trim();
   window.setDaySevenRevealVisibility(dayNumber, item);
+  window.setDayEightMemoriesVisibility(dayNumber);
   renderDayFivePhotoCollage(item);
   setDayFourSurpriseVisibility(dayNumber);
 

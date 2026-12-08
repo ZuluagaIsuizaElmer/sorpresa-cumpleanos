@@ -15,6 +15,11 @@
 </head>
 <body class="min-h-screen relative selection:bg-pastelLavender selection:text-plum">
 
+  <video id="day-eight-background-video" class="hidden" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden>
+    <source src="gemini_generated_video_6f9d5e83.mp4" type="video/mp4" />
+  </video>
+  <div id="day-eight-background-overlay" class="hidden" aria-hidden="true" hidden></div>
+
   <!-- Canvas de celebración para el 10 de diciembre -->
   <canvas id="confetti-canvas"></canvas>
 
@@ -226,6 +231,173 @@
             Aquí va tu mensaje...
           </div>
         </div>
+
+        <section id="day-eight-memories-wrapper" class="hidden mt-7 space-y-7" aria-label="Cartas y recuerdos de los días anteriores">
+          <div class="rounded-[26px] bg-gradient-to-br from-pastelRose via-pastelLavender to-pastelButter p-1 shadow-soft">
+            <div class="rounded-[23px] bg-white/95 p-5 sm:p-7">
+              <div class="mb-6 text-center">
+                <span class="inline-flex items-center gap-2 rounded-full bg-pastelRose/70 px-4 py-1.5 text-xs font-extrabold text-plum sm:text-sm">💌 Días 1 al 7 · nuestros recuerdos 💌</span>
+                <h3 class="mt-3 font-heading text-2xl font-bold text-plum sm:text-3xl">Siete cartitas para volver a sonreír</h3>
+                <p class="mt-2 text-sm leading-relaxed text-mauve">Cada día guardó un pedacito de lo que siento y de todo lo bonito que compartimos.</p>
+              </div>
+              <div id="day-eight-letter-list" class="day-eight-letter-list" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <article class="day-eight-love-note rounded-[26px] border border-white bg-cream/95 p-6 text-center shadow-soft sm:p-8">
+            <span class="text-3xl" aria-hidden="true">💗✨💌✨💗</span>
+            <h3 class="mt-3 font-heading text-xl font-bold text-plum sm:text-2xl">Y todavía quiero decirte algo más...</h3>
+            <p class="mt-4 text-base leading-relaxed text-plum sm:text-lg">Pequeña hermosa, estoy muy emocionado por tu cumpleaños. De verdad, espero que sigamos celebrando muchos más cumpleaños juntos, pasando más tiempo juntos y descubriendo nuevas cosas. Asimismo, ver cómo avanzas y avanzas es algo muy bonito, jeje. Te quiero, pequeña. 💗💕💖❤️💘💞🩷💜💓😘💋💗💕💖❤️💘💞🩷💜💓😘💋💗💕💖❤️💘💞🩷💜💓</p>
+          </article>
+
+          <figure hidden class="day-eight-couple-card hidden overflow-hidden rounded-[26px] border border-white bg-white/90 p-4 shadow-soft sm:p-6" aria-hidden="true">
+            <figcaption class="mb-3 text-center">
+              <span class="inline-flex items-center gap-2 rounded-full bg-pastelMint/80 px-4 py-1.5 text-xs font-extrabold text-plum sm:text-sm">🌷 Un cariño lleno de risas 🌷</span>
+              <p class="mt-3 font-heading text-lg font-bold text-plum sm:text-xl">Primero las bromitas... y al final, un abrazo y un besito en la frente 💞</p>
+            </figcaption>
+            <div class="day-eight-scene-frame">
+              <span class="day-eight-scene-badge" aria-hidden="true">✨ Una escena con efecto 3D ✨</span>
+              <svg id="day-eight-couple-scene" class="day-eight-couple-scene" viewBox="0 0 800 440" role="img" aria-label="Escena animada con perspectiva y profundidad 3D: una chica joven de 21 años con rulos y lentes bromea con su novio de 21 años, más alto y vestido con ropa oversize. Se acercan caminando, se ríen, se abrazan y él le da un besito en la frente." aria-describedby="day-eight-scene-caption">
+                <defs>
+                  <linearGradient id="day-eight-scene-sky" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#F3EAFE" />
+                    <stop offset="0.55" stop-color="#FFF1F4" />
+                    <stop offset="1" stop-color="#FFF7DF" />
+                  </linearGradient>
+                  <linearGradient id="day-eight-girl-outfit" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#B99BD8" />
+                    <stop offset="1" stop-color="#E4C9EE" />
+                  </linearGradient>
+                  <linearGradient id="day-eight-boy-outfit" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#8499B9" />
+                    <stop offset="1" stop-color="#A8B9D2" />
+                  </linearGradient>
+                  <filter id="day-eight-soft-shadow" x="-30%" y="-30%" width="160%" height="170%">
+                    <feGaussianBlur stdDeviation="7" />
+                  </filter>
+                </defs>
+                <rect x="5" y="5" width="790" height="430" rx="34" fill="url(#day-eight-scene-sky)" />
+                <circle cx="99" cy="79" r="34" fill="#FFF9E8" opacity="0.9" />
+                <path d="M5 286 Q155 230 302 286 T595 275 T795 280 V435 H5Z" fill="#DCECDF" />
+                <path d="M5 324 Q176 278 343 324 T795 314 V435 H5Z" fill="#CBE2D0" opacity="0.78" />
+                <path d="M5 357 Q220 333 405 356 T795 349 V435 H5Z" fill="#B8D5BD" />
+                <ellipse cx="405" cy="365" rx="202" ry="17" fill="#6C597D" opacity="0.14" filter="url(#day-eight-soft-shadow)" />
+                <g class="day-eight-scene-fireflies" aria-hidden="true">
+                  <circle cx="170" cy="161" r="4" fill="#F1C86D" />
+                  <circle cx="651" cy="147" r="4" fill="#E983A2" />
+                  <path d="M400 82 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1Z" fill="#F1C86D" />
+                </g>
+                <g class="day-eight-girl" aria-hidden="true">
+                  <ellipse cx="264" cy="358" rx="59" ry="10" fill="#78658D" opacity="0.17" />
+                  <g class="day-eight-girl-legs">
+                    <path class="day-eight-girl-leg day-eight-girl-leg--left" d="M237 291 L232 344" fill="none" stroke="#EBC2A8" stroke-width="18" stroke-linecap="round" />
+                    <path class="day-eight-girl-leg day-eight-girl-leg--right" d="M281 291 L288 344" fill="none" stroke="#EBC2A8" stroke-width="18" stroke-linecap="round" />
+                    <path d="M216 347 Q233 337 248 347 L251 356 H214Z M273 347 Q290 337 305 347 L309 356 H273Z" fill="#74677F" />
+                  </g>
+                  <path d="M218 188 Q258 168 300 188 L315 292 Q263 312 211 292Z" fill="url(#day-eight-girl-outfit)" stroke="#876C9E" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M222 219 Q260 232 305 216 M218 281 Q262 295 308 281" fill="none" stroke="#987DB0" stroke-width="2.5" opacity="0.7" />
+                  <path d="M249 194 Q258 207 268 194 M258 197 L258 207" fill="none" stroke="#F7E5F0" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M220 199 Q202 223 212 251 L226 264 M296 198 Q314 218 317 246 L302 260" fill="none" stroke="#EBC2A8" stroke-width="16" stroke-linecap="round" />
+                  <path d="M220 199 Q202 223 212 251" fill="none" stroke="#B99BD8" stroke-width="19" stroke-linecap="round" />
+                  <path d="M296 198 Q314 218 317 246" fill="none" stroke="#B99BD8" stroke-width="19" stroke-linecap="round" />
+                  <path d="M235 178 L237 194 Q258 207 279 193 L280 176Z" fill="#E8B99D" />
+                  <g class="day-eight-girl-head">
+                    <ellipse cx="258" cy="137" rx="39" ry="45" fill="#EBC2A8" />
+                    <path d="M220 136 Q208 103 230 84 Q242 62 260 77 Q285 68 298 95 Q309 117 289 146 L284 111 Q267 125 251 103 Q240 123 222 123Z" fill="#60483F" />
+                    <g fill="#60483F">
+                      <circle cx="220" cy="101" r="13" /><circle cx="234" cy="82" r="14" /><circle cx="253" cy="75" r="14" />
+                      <circle cx="274" cy="81" r="14" /><circle cx="293" cy="97" r="14" /><circle cx="300" cy="119" r="13" />
+                      <circle cx="218" cy="124" r="13" /><circle cx="226" cy="146" r="12" /><circle cx="289" cy="148" r="12" />
+                    </g>
+                    <path d="M229 92 Q235 84 240 88 M259 80 Q265 76 270 82 M282 91 Q289 94 291 101" fill="none" stroke="#9A7157" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+                    <path d="M237 132 Q245 128 251 133 M267 133 Q275 128 281 132" fill="none" stroke="#493B3A" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="242" cy="142" r="9" fill="none" stroke="#493B3A" stroke-width="2.6" />
+                    <circle cx="273" cy="142" r="9" fill="none" stroke="#493B3A" stroke-width="2.6" />
+                    <ellipse cx="242" cy="142" rx="2.5" ry="3.5" fill="#493956" />
+                    <ellipse cx="273" cy="142" rx="2.5" ry="3.5" fill="#493956" />
+                    <circle cx="243" cy="141" r="1" fill="#FFFFFF" /><circle cx="274" cy="141" r="1" fill="#FFFFFF" />
+                    <path d="M251 142 H264 M232 139 L226 137 M282 139 L289 137" fill="none" stroke="#493B3A" stroke-width="2" />
+                    <path d="M258 146 l-2 5 4 1" fill="none" stroke="#C48678" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    <path class="day-eight-girl-smile" d="M249 158 Q258 166 268 157" fill="none" stroke="#A85E68" stroke-width="2.8" stroke-linecap="round" />
+                    <path class="day-eight-girl-laugh" d="M249 157 Q258 171 270 157Z" fill="#A85E68" />
+                    <circle cx="232" cy="153" r="5" fill="#E99B9F" opacity="0.72" /><circle cx="283" cy="153" r="5" fill="#E99B9F" opacity="0.72" />
+                  </g>
+                  <g class="day-eight-girl-tease-arm" fill="none" stroke-linecap="round">
+                    <path d="M296 202 Q325 184 356 185 L393 173" stroke="#B99BD8" stroke-width="19" />
+                    <path d="M296 202 Q325 184 356 185 L393 173" stroke="#EBC2A8" stroke-width="13" />
+                    <circle cx="397" cy="172" r="7" fill="#EBC2A8" stroke="none" />
+                  </g>
+                </g>
+                <g class="day-eight-boy" aria-hidden="true">
+                  <ellipse cx="548" cy="358" rx="66" ry="10" fill="#78658D" opacity="0.17" />
+                  <g class="day-eight-boy-legs">
+                    <path class="day-eight-boy-leg day-eight-boy-leg--left" d="M514 285 L505 345" fill="none" stroke="#D8A98D" stroke-width="20" stroke-linecap="round" />
+                    <path class="day-eight-boy-leg day-eight-boy-leg--right" d="M575 285 L584 345" fill="none" stroke="#D8A98D" stroke-width="20" stroke-linecap="round" />
+                    <path d="M489 347 Q510 337 526 347 L529 357 H486Z M565 347 Q585 337 601 347 L606 357 H564Z" fill="#51475E" />
+                  </g>
+                  <path d="M487 165 Q548 143 605 168 L619 292 Q550 312 478 291Z" fill="url(#day-eight-boy-outfit)" stroke="#657995" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M509 173 Q548 193 584 172 L594 197 Q548 216 498 197Z" fill="#768AA6" opacity="0.8" />
+                  <path d="M506 246 Q548 256 592 245 L590 274 Q548 286 507 274Z" fill="#91A4BF" stroke="#71839F" stroke-width="2" />
+                  <path d="M540 172 L543 210 M556 172 L553 210" fill="none" stroke="#E6EDF5" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="543" cy="211" r="2.5" fill="#E6EDF5" /><circle cx="553" cy="211" r="2.5" fill="#E6EDF5" />
+                  <path d="M496 179 Q472 203 479 242 L495 258 M596 179 Q618 202 612 242 L598 258" fill="none" stroke="#D8A98D" stroke-width="18" stroke-linecap="round" />
+                  <path d="M496 179 Q472 203 479 242" fill="none" stroke="#8499B9" stroke-width="22" stroke-linecap="round" />
+                  <path d="M596 179 Q618 202 612 242" fill="none" stroke="#8499B9" stroke-width="22" stroke-linecap="round" />
+                  <path d="M521 151 L523 171 Q548 184 573 169 L574 146Z" fill="#D8A98D" />
+                  <g class="day-eight-boy-head">
+                    <ellipse cx="548" cy="108" rx="39" ry="45" fill="#E8BEA4" />
+                    <path d="M510 108 Q506 76 530 67 Q555 57 581 74 L585 103 Q563 88 549 79 Q534 96 512 93Z" fill="#3C302D" />
+                    <path d="M519 108 Q527 104 534 108 M557 108 Q565 104 572 108" fill="none" stroke="#453837" stroke-width="2.7" stroke-linecap="round" />
+                    <ellipse cx="527" cy="111" rx="3" ry="4" fill="#493956" />
+                    <ellipse cx="565" cy="111" rx="3" ry="4" fill="#493956" />
+                    <circle cx="528" cy="110" r="1" fill="#FFFFFF" /><circle cx="566" cy="110" r="1" fill="#FFFFFF" />
+                    <path d="M547 114 l-3 7 5 1" fill="none" stroke="#C48678" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    <path class="day-eight-boy-smile" d="M536 129 Q548 137 560 128" fill="none" stroke="#A85E68" stroke-width="2.8" stroke-linecap="round" />
+                    <path class="day-eight-boy-laugh" d="M536 128 Q548 143 561 128Z" fill="#A85E68" />
+                    <path class="day-eight-boy-surprised" d="M540 127 Q548 139 556 127 Q548 121 540 127Z" fill="#A85E68" />
+                    <circle cx="523" cy="121" r="5" fill="#E99B9F" opacity="0.72" /><circle cx="574" cy="121" r="5" fill="#E99B9F" opacity="0.72" />
+                  </g>
+                  <g class="day-eight-boy-tease-arm" fill="none" stroke-linecap="round">
+                    <path d="M493 185 Q473 162 455 166 L435 180" stroke="#8499B9" stroke-width="21" />
+                    <path d="M493 185 Q473 162 455 166 L435 180" stroke="#D8A98D" stroke-width="14" />
+                    <circle cx="432" cy="182" r="7" fill="#D8A98D" stroke="none" />
+                  </g>
+                </g>
+                <g class="day-eight-hug-arms" fill="none" stroke-linecap="round" aria-hidden="true">
+                  <g class="day-eight-girl-hug-arm">
+                    <path d="M300 202 Q337 239 383 229 Q406 224 429 205" stroke="#B99BD8" stroke-width="23" />
+                    <path d="M300 202 Q337 239 383 229 Q406 224 429 205" stroke="#EBC2A8" stroke-width="14" />
+                  </g>
+                  <g class="day-eight-boy-hug-arm">
+                    <path d="M500 197 Q467 236 426 242 Q399 246 375 227" stroke="#8499B9" stroke-width="24" />
+                    <path d="M500 197 Q467 236 426 242 Q399 246 375 227" stroke="#D8A98D" stroke-width="14" />
+                  </g>
+                </g>
+                <g class="day-eight-tease-bubble" aria-hidden="true">
+                  <path d="M338 75 Q340 51 367 51 H480 Q505 51 505 76 Q505 100 480 100 H405 L388 116 L392 100 H367 Q338 100 338 75Z" fill="#FFFFFF" stroke="#E3C8E7" stroke-width="2.5" />
+                  <text x="422" y="82" text-anchor="middle" fill="#6A557A" font-size="16" font-family="sans-serif" font-weight="700">¡Te caché! 😄</text>
+                </g>
+                <g class="day-eight-boy-reaction" aria-hidden="true">
+                  <path d="M621 111 l6 12 13 2 -10 8 2 13 -11 -6 -11 6 2 -13 -10 -8 13 -2Z" fill="#F1C86D" />
+                  <text x="645" y="168" fill="#E983A2" font-size="30" font-family="sans-serif" font-weight="800">!</text>
+                </g>
+                <g class="day-eight-kiss-hearts" aria-hidden="true">
+                  <path d="M399 111 C385 97 371 112 383 126 L400 142 L417 126 C429 112 414 97 399 111Z" fill="#E983A2" />
+                  <path d="M440 119 C431 110 422 120 430 129 L441 139 L452 129 C460 120 450 110 440 119Z" fill="#F1C86D" />
+                  <path d="M364 132 C356 124 347 134 355 142 L365 152 L375 142 C383 134 373 124 364 132Z" fill="#C8A6E5" />
+                </g>
+                <text x="258" y="400" text-anchor="middle" fill="#6C597D" font-size="15" font-family="sans-serif" font-weight="700">Ella · 21 años</text>
+                <text x="548" y="400" text-anchor="middle" fill="#6C597D" font-size="15" font-family="sans-serif" font-weight="700">Él · 21 años</text>
+              </svg>
+            </div>
+            <ul class="day-eight-scene-beats" aria-label="Momentos de la animación">
+              <li class="day-eight-scene-beat">🤭 Las bromitas</li>
+              <li class="day-eight-scene-beat">🫂 El abrazo</li>
+              <li class="day-eight-scene-beat">💋 Un besito en la frente</li>
+            </ul>
+            <p id="day-eight-scene-caption" class="mt-3 text-center text-sm font-semibold leading-relaxed text-mauve sm:text-base">Un poquito de juego, muchas risas y un abrazo que lo arregla todo 💗</p>
+          </figure>
+        </section>
 
         <section id="day-seven-memory-wrapper" class="hidden mt-7 rounded-[26px] bg-gradient-to-br from-pastelMint via-pastelRose to-pastelButter p-1 shadow-soft" aria-label="Sorpresa floral del Día 7">
           <div class="rounded-[23px] bg-white/95 p-5 text-center sm:p-7">
@@ -1279,6 +1451,7 @@
   <script src="assets/js/countdown.js"></script>
   <script src="assets/js/day-four-surprise.js"></script>
   <script src="assets/js/day-seven-reveal.js"></script>
+  <script src="assets/js/day-eight-memories.js"></script>
   <script src="assets/js/calendar.js"></script>
   <script src="assets/js/editor.js"></script>
   <script src="assets/js/celebrations.js"></script>

@@ -5,6 +5,35 @@ body {
   overflow-x: hidden;
 }
 
+#day-eight-background-video {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+#day-eight-background-overlay {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 247, 255, 0.16), rgba(255, 248, 244, 0.1) 52%, rgba(255, 247, 255, 0.16));
+  pointer-events: none;
+}
+
+#detail-card-container.day-eight-active {
+  border-color: rgba(255, 255, 255, 0.38);
+  background-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(1px);
+}
+
+#detail-card-container.day-eight-active #detail-message-box {
+  border-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 250, 242, 0.16);
+}
+
 h1, h2, h3, .font-heading {
   font-family: 'Playfair Display', serif;
 }
@@ -129,6 +158,437 @@ h1, h2, h3, .font-heading {
   box-shadow: 0 14px 34px rgba(89, 62, 103, 0.16);
 }
 
+.day-eight-letter-list {
+  display: grid;
+  gap: 1rem;
+}
+
+#day-eight-memories-wrapper > div:first-child {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(1px);
+}
+
+#day-eight-memories-wrapper > div:first-child > div {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.day-eight-letter {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 247, 250, 0.1));
+  box-shadow: 0 9px 24px rgba(89, 62, 103, 0.09);
+  backdrop-filter: blur(1px);
+}
+
+.day-eight-love-note {
+  background: rgba(255, 250, 242, 0.16);
+  backdrop-filter: blur(1px);
+}
+
+.day-eight-letter::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  background: linear-gradient(#D9C6EE, #F3C6D3, #F4DF9C);
+  content: '';
+}
+
+.day-eight-letter__date {
+  margin-bottom: 0.35rem;
+  color: #806D91;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.day-eight-letter__title {
+  color: #493956;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.05rem, 2.8vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.day-eight-letter__message {
+  margin-top: 0.8rem;
+  color: #493956;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.day-eight-letter__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.day-eight-letter__detail {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #F3EAFE;
+  color: #5B486A;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.day-eight-letter__link {
+  margin-top: 1rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #493956;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.day-eight-letter__link:hover {
+  background: #6A557A;
+  transform: translateY(-1px);
+}
+
+.day-eight-letter__link:focus-visible {
+  outline: 3px solid #D9C6EE;
+  outline-offset: 3px;
+}
+
+.day-eight-couple-card {
+  animation: fadeSlideIn 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.day-eight-scene-frame {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 58rem;
+  margin-inline: auto;
+  padding: 0.4rem;
+  overflow: hidden;
+  perspective: 1100px;
+  perspective-origin: 50% 42%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 1.65rem;
+  background: linear-gradient(135deg, #f3eafe, #fff1f4 52%, #fff7df);
+  box-shadow: 0 15px 38px rgba(106, 85, 122, 0.16);
+}
+
+.day-eight-couple-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+  transform-style: preserve-3d;
+  transform-origin: center 56%;
+}
+
+.day-eight-couple-scene.is-playing {
+  animation: dayEightCamera 10s ease-in-out infinite;
+}
+
+.day-eight-scene-badge {
+  position: absolute;
+  z-index: 1;
+  top: 0.95rem;
+  left: 0.95rem;
+  max-width: calc(100% - 1.9rem);
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #493956;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.day-eight-couple-scene .day-eight-girl,
+.day-eight-couple-scene .day-eight-boy {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.day-eight-couple-scene .day-eight-girl-head,
+.day-eight-couple-scene .day-eight-boy-head,
+.day-eight-couple-scene .day-eight-girl-leg,
+.day-eight-couple-scene .day-eight-boy-leg {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform-style: preserve-3d;
+}
+
+.day-eight-couple-scene .day-eight-girl-leg,
+.day-eight-couple-scene .day-eight-boy-leg {
+  transform-origin: center top;
+}
+
+.day-eight-couple-scene .day-eight-girl-hug-arm,
+.day-eight-couple-scene .day-eight-boy-hug-arm {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform-style: preserve-3d;
+}
+
+.day-eight-couple-scene .day-eight-girl-tease-arm,
+.day-eight-couple-scene .day-eight-boy-tease-arm {
+  transform-box: fill-box;
+  transform-origin: center left;
+  opacity: 0;
+}
+
+.day-eight-couple-scene .day-eight-girl-laugh,
+.day-eight-couple-scene .day-eight-boy-laugh,
+.day-eight-couple-scene .day-eight-boy-surprised,
+.day-eight-couple-scene .day-eight-hug-arms,
+.day-eight-couple-scene .day-eight-tease-bubble,
+.day-eight-couple-scene .day-eight-boy-reaction,
+.day-eight-couple-scene .day-eight-kiss-hearts {
+  opacity: 0;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-girl {
+  animation: dayEightGirlStory 10s cubic-bezier(0.42, 0, 0.28, 1) infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-boy {
+  animation: dayEightBoyStory 10s cubic-bezier(0.42, 0, 0.28, 1) infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-girl-head {
+  animation: dayEightGirlHead 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-boy-head {
+  animation: dayEightBoyHead 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-girl-leg--left,
+.day-eight-couple-scene.is-playing .day-eight-boy-leg--right {
+  animation: dayEightWalk 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-girl-leg--right,
+.day-eight-couple-scene.is-playing .day-eight-boy-leg--left {
+  animation: dayEightWalkReverse 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-girl-tease-arm {
+  animation: dayEightGirlTease 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-boy-tease-arm {
+  animation: dayEightBoyTease 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-hug-arms {
+  animation: dayEightHug 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-girl-hug-arm {
+  animation: dayEightGirlHugArm 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-boy-hug-arm {
+  animation: dayEightBoyHugArm 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-tease-bubble {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: dayEightBubble 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-boy-reaction {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dayEightReaction 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-girl-laugh,
+.day-eight-couple-scene.is-playing .day-eight-boy-laugh {
+  animation: dayEightLaugh 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-boy-surprised {
+  animation: dayEightSurprised 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-kiss-hearts {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dayEightKiss 10s ease-in-out infinite;
+}
+
+.day-eight-couple-scene.is-playing .day-eight-scene-fireflies {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+@keyframes dayEightCamera {
+  0%, 100% { transform: rotateX(0deg) rotateY(-0.8deg) scale(1); }
+  14% { transform: rotateX(-1.3deg) rotateY(1.6deg) scale(1.035); }
+  38% { transform: rotateX(0.6deg) rotateY(-1deg) scale(1.02); }
+  68%, 88% { transform: rotateX(-1deg) rotateY(1deg) scale(1.065); }
+}
+
+@keyframes dayEightGirlStory {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateY(-8deg) rotateZ(0) scale(1); }
+  6% { transform: translate3d(0, -8px, 22px) rotateY(-20deg) rotateZ(-5deg) scale(1.04); }
+  14% { transform: translate3d(2%, 1px, 0) rotateY(18deg) rotateZ(6deg) scale(1.02); }
+  22% { transform: translate3d(-1%, -6px, 24px) rotateY(-12deg) rotateZ(-6deg) scale(1.04); }
+  31%, 37% { transform: translate3d(0, 0, 0) rotateY(-5deg) rotateZ(0) scale(1); }
+  43% { transform: translate3d(7%, -5px, 38px) rotateY(16deg) rotateZ(4deg) scale(1.06); }
+  56% { transform: translate3d(25%, -2px, 66px) rotateY(9deg) rotateZ(-2deg) scale(1.1); }
+  67%, 88% { transform: translate3d(58%, 0, 112px) rotateY(-16deg) rotateZ(-6deg) scale(1.17); }
+  94% { transform: translate3d(25%, -4px, 58px) rotateY(8deg) rotateZ(3deg) scale(1.08); }
+}
+
+@keyframes dayEightBoyStory {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateY(8deg) rotateZ(0) scale(1); }
+  7% { transform: translate3d(0, -5px, 12px) rotateY(15deg) rotateZ(4deg) scale(1.03); }
+  15% { transform: translate3d(-2%, 2px, 0) rotateY(-18deg) rotateZ(-6deg) scale(1.02); }
+  23% { transform: translate3d(1%, -8px, 24px) rotateY(12deg) rotateZ(7deg) scale(1.04); }
+  32%, 38% { transform: translate3d(0, 0, 0) rotateY(6deg) rotateZ(0) scale(1); }
+  44% { transform: translate3d(-7%, -8px, 42px) rotateY(-17deg) rotateZ(-4deg) scale(1.07); }
+  57% { transform: translate3d(-26%, -3px, 72px) rotateY(-10deg) rotateZ(2deg) scale(1.12); }
+  68%, 88% { transform: translate3d(-58%, 0, 120px) rotateY(17deg) rotateZ(8deg) scale(1.18); }
+  94% { transform: translate3d(-24%, -6px, 60px) rotateY(-8deg) rotateZ(-4deg) scale(1.08); }
+}
+
+@keyframes dayEightGirlHead {
+  0%, 100% { transform: rotateY(-8deg) rotateZ(0); }
+  7% { transform: rotateY(-20deg) rotateZ(-9deg); }
+  15% { transform: rotateY(18deg) rotateZ(12deg); }
+  23% { transform: rotateY(-12deg) rotateZ(-10deg); }
+  31%, 39% { transform: rotateY(-5deg) rotateZ(0); }
+  56% { transform: rotateY(-12deg) rotateZ(4deg); }
+  69%, 88% { transform: rotateY(-24deg) rotateX(-4deg) rotateZ(12deg); }
+  94% { transform: rotateY(12deg) rotateZ(-3deg); }
+}
+
+@keyframes dayEightBoyHead {
+  0%, 100% { transform: rotateY(8deg) rotateZ(0); }
+  8% { transform: rotateY(15deg) rotateZ(6deg); }
+  16% { transform: rotateY(-18deg) rotateZ(-12deg); }
+  24% { transform: rotateY(12deg) rotateZ(10deg); }
+  32%, 40% { transform: rotateY(5deg) rotateZ(0); }
+  57% { transform: rotateY(-12deg) rotateZ(-4deg); }
+  70%, 88% { transform: rotateY(-25deg) rotateX(11deg) rotateZ(-22deg); }
+  94% { transform: rotateY(10deg) rotateZ(5deg); }
+}
+
+@keyframes dayEightWalk {
+  0%, 33%, 67%, 100% { transform: rotateX(0deg) rotateZ(0deg); }
+  38%, 48% { transform: rotateX(12deg) rotateZ(23deg); }
+  43%, 53% { transform: rotateX(-10deg) rotateZ(-23deg); }
+  59% { transform: rotateX(7deg) rotateZ(12deg); }
+}
+
+@keyframes dayEightWalkReverse {
+  0%, 33%, 67%, 100% { transform: rotateX(0deg) rotateZ(0deg); }
+  38%, 48% { transform: rotateX(-10deg) rotateZ(-23deg); }
+  43%, 53% { transform: rotateX(12deg) rotateZ(23deg); }
+  59% { transform: rotateX(-7deg) rotateZ(-12deg); }
+}
+
+@keyframes dayEightGirlTease {
+  0%, 10%, 34%, 100% { opacity: 0; transform: rotateZ(0); }
+  13% { opacity: 1; transform: rotateZ(-18deg) rotateY(-12deg); }
+  20% { opacity: 1; transform: rotateZ(14deg) rotateY(8deg); }
+  28% { opacity: 0.8; transform: rotateZ(-8deg); }
+}
+
+@keyframes dayEightBoyTease {
+  0%, 11%, 35%, 100% { opacity: 0; transform: rotateZ(0); }
+  14% { opacity: 0.9; transform: rotateZ(15deg) rotateY(12deg); }
+  22% { opacity: 1; transform: rotateZ(-21deg) rotateY(-8deg); }
+  30% { opacity: 0.8; transform: rotateZ(8deg); }
+}
+
+@keyframes dayEightHug {
+  0%, 62%, 100% { opacity: 0; }
+  69% { opacity: 1; }
+  76%, 92% { opacity: 1; }
+}
+
+@keyframes dayEightGirlHugArm {
+  0%, 63%, 100% { transform: translate3d(0, 0, 0) rotateZ(0); }
+  70% { transform: translate3d(62%, 0, 78px) rotateZ(-14deg); }
+  77%, 91% { transform: translate3d(62%, 0, 78px) rotateZ(-14deg); }
+}
+
+@keyframes dayEightBoyHugArm {
+  0%, 63%, 100% { transform: translate3d(0, 0, 0) rotateZ(0); }
+  70% { transform: translate3d(-62%, 0, 82px) rotateZ(15deg); }
+  77%, 91% { transform: translate3d(-62%, 0, 82px) rotateZ(15deg); }
+}
+
+@keyframes dayEightBubble {
+  0%, 10%, 31%, 100% { opacity: 0; transform: scale(0.72) translateY(12px) rotateZ(-4deg); }
+  13%, 23% { opacity: 1; transform: scale(1) translateY(0) rotateZ(2deg); }
+  27% { opacity: 0.65; transform: scale(0.96) translateY(-3px) rotateZ(-2deg); }
+}
+
+@keyframes dayEightReaction {
+  0%, 13%, 36%, 100% { opacity: 0; transform: scale(0.3) rotate(-24deg) translateZ(-30px); }
+  19% { opacity: 1; transform: scale(1.25) rotate(12deg) translateZ(42px); }
+  28% { opacity: 0.85; transform: scale(0.94) rotate(-8deg) translateZ(12px); }
+}
+
+@keyframes dayEightLaugh {
+  0%, 27%, 100% { opacity: 0; transform: scale(0.65); }
+  31%, 40% { opacity: 1; transform: scale(1.12); }
+  45% { opacity: 0; transform: scale(0.8); }
+}
+
+@keyframes dayEightSurprised {
+  0%, 13%, 30%, 100% { opacity: 0; transform: scale(0.7); }
+  19%, 25% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes dayEightKiss {
+  0%, 74%, 100% { opacity: 0; transform: scale(0.35) translate3d(0, 12px, -20px); }
+  81% { opacity: 1; transform: scale(1.18) translate3d(0, -8px, 58px); }
+  87%, 95% { opacity: 1; transform: scale(1) translate3d(0, -18px, 45px); }
+}
+
+.day-eight-scene-beats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day-eight-scene-beat {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(106, 85, 122, 0.12);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(243, 234, 254, 0.9), rgba(255, 241, 244, 0.9));
+  color: #493956;
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-align: center;
+}
+
 #day-seven-memory-reveal:not(.hidden) {
   animation: fadeSlideIn 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -175,6 +635,39 @@ h1, h2, h3, .font-heading {
   .day-six-video-arrow {
     animation: none;
   }
+
+  .day-eight-couple-card {
+    animation: none;
+  }
+
+  .day-eight-couple-scene.is-playing .day-eight-girl,
+  .day-eight-couple-scene.is-playing .day-eight-boy,
+  .day-eight-couple-scene.is-playing,
+  .day-eight-couple-scene.is-playing .day-eight-girl-head,
+  .day-eight-couple-scene.is-playing .day-eight-boy-head,
+  .day-eight-couple-scene.is-playing .day-eight-girl-leg,
+  .day-eight-couple-scene.is-playing .day-eight-boy-leg,
+  .day-eight-couple-scene.is-playing .day-eight-girl-tease-arm,
+  .day-eight-couple-scene.is-playing .day-eight-boy-tease-arm,
+  .day-eight-couple-scene.is-playing .day-eight-hug-arms,
+  .day-eight-couple-scene.is-playing .day-eight-girl-hug-arm,
+  .day-eight-couple-scene.is-playing .day-eight-boy-hug-arm,
+  .day-eight-couple-scene.is-playing .day-eight-tease-bubble,
+  .day-eight-couple-scene.is-playing .day-eight-boy-reaction,
+  .day-eight-couple-scene.is-playing .day-eight-girl-laugh,
+  .day-eight-couple-scene.is-playing .day-eight-boy-laugh,
+  .day-eight-couple-scene.is-playing .day-eight-boy-surprised,
+  .day-eight-couple-scene.is-playing .day-eight-kiss-hearts,
+  .day-eight-couple-scene.is-playing .day-eight-scene-fireflies {
+    animation: none;
+  }
+
+  .day-eight-couple-scene.is-playing .day-eight-girl { transform: translate3d(58%, 0, 112px) rotateY(-16deg) scale(1.17); }
+  .day-eight-couple-scene.is-playing .day-eight-boy { transform: translate3d(-58%, 0, 120px) rotateY(17deg) scale(1.18); }
+  .day-eight-couple-scene.is-playing .day-eight-girl-hug-arm { transform: translate3d(62%, 0, 78px) rotateZ(-14deg); }
+  .day-eight-couple-scene.is-playing .day-eight-boy-hug-arm { transform: translate3d(-62%, 0, 82px) rotateZ(15deg); }
+  .day-eight-couple-scene.is-playing .day-eight-hug-arms,
+  .day-eight-couple-scene.is-playing .day-eight-kiss-hearts { opacity: 1; }
 
   .day-seven-flower-burst span {
     animation-duration: 1ms;

@@ -41,6 +41,8 @@ function startAppWithSearch(search, fixedNow = new Date(2026, 11, 1, 23, 8).getT
     getElementById: (id) => ({
       addEventListener: () => {},
       classList: {
+        add: () => {},
+        remove: () => {},
         contains: (className) => className === 'hidden' && id !== currentView
       }
     })
@@ -232,6 +234,27 @@ test('actualiza el mensaje provisional del Día 7 y conserva la frase para la fo
   assert.equal(customContext.window.BirthdayApp.data.days[6].message, 'Dedicatoria personalizada del Día 7');
 });
 
+test('actualiza el mensaje provisional del Día 8 y conserva las dedicatorias personalizadas', () => {
+  const context = { window: {}, localStorage: { getItem: () => null }, console };
+  const dataScript = fs.readFileSync(path.join(__dirname, '../assets/js/data.js'), 'utf8');
+  const stateScript = fs.readFileSync(path.join(__dirname, '../assets/js/state.js'), 'utf8');
+  vm.runInNewContext(dataScript, context);
+
+  const savedData = JSON.parse(JSON.stringify(context.window.BirthdayData.defaultAppData));
+  savedData.days[7].message = 'La emoción ya se siente en el aire: pasado mañana celebramos tu cumpleaños.\n\n[Espacio para tu mensaje del Día 8.]';
+  context.localStorage = { getItem: () => JSON.stringify(savedData) };
+  vm.runInNewContext(stateScript, context);
+  assert.equal(context.window.BirthdayApp.data.days[7].message, context.window.BirthdayData.defaultAppData.days[7].message);
+
+  const customContext = { window: {}, localStorage: { getItem: () => null }, console };
+  vm.runInNewContext(dataScript, customContext);
+  const customData = JSON.parse(JSON.stringify(customContext.window.BirthdayData.defaultAppData));
+  customData.days[7].message = 'Carta personalizada del Día 8';
+  customContext.localStorage = { getItem: () => JSON.stringify(customData) };
+  vm.runInNewContext(stateScript, customContext);
+  assert.equal(customContext.window.BirthdayApp.data.days[7].message, 'Carta personalizada del Día 8');
+});
+
 test('el parámetro previewDay no adelanta el desbloqueo del calendario', () => {
   const previewContext = createUnlockContext('?previewDay=3', new Date(2026, 11, 2, 23, 8).getTime());
   assert.equal(previewContext.isDayUnlocked(2), true);
@@ -245,6 +268,14 @@ test('el Día 5 permanece bloqueado hasta la medianoche local del 5 de diciembre
 
   context.setNow(new Date(2026, 11, 5, 0, 0).getTime());
   assert.equal(context.isDayUnlocked(5), true);
+});
+
+test('el Día 8 mantiene su desbloqueo normal hasta la medianoche local del 8 de diciembre', () => {
+  const context = createUnlockContext('', new Date(2026, 11, 7, 23, 59).getTime());
+  assert.equal(context.isDayUnlocked(8), false);
+
+  context.setNow(new Date(2026, 11, 8, 0, 0).getTime());
+  assert.equal(context.isDayUnlocked(8), true);
 });
 
 test('actualiza la vista activa al llegar el día de desbloqueo', () => {

@@ -1,6 +1,6 @@
 # Cuenta regresiva de cumpleaños
 
-Abre `index.html` en el navegador. Mantén la carpeta `assets` junto al HTML para que los estilos y módulos se carguen correctamente.
+Abre `index.html` en el navegador. Mantén la carpeta `assets` y el video `gemini_generated_video_6f9d5e83.mp4` junto al HTML para que los estilos, módulos y fondo del Día 8 se carguen correctamente.
 
 ## Estructura
 
@@ -10,6 +10,8 @@ Abre `index.html` en el navegador. Mantén la carpeta `assets` junto al HTML par
 - `assets/js/state.js`: estado, fechas, desbloqueo y almacenamiento local.
 - `assets/js/countdown.js`: cuenta regresiva, progreso y notificaciones.
 - `assets/js/day-four-surprise.js`: sorpresa animada exclusiva del Día 4.
+- `assets/js/day-seven-reveal.js`: revelado floral de la foto del Día 7.
+- `assets/js/day-eight-memories.js`: recopilación navegable de las cartas de los días 1 al 7, visible en el Día 8.
 - `assets/js/calendar.js`: calendario y navegación de vistas.
 - `assets/js/editor.js`: personalización y descarga de la configuración en JSON.
 - `assets/js/celebrations.js`: melodía y confeti.
@@ -33,3 +35,7 @@ Debajo de la dedicatoria del Día 4 aparece el botón «Apretá aquí». La sorp
 ## Collage del Día 5
 
 La dedicatoria del Día 5 incluye un collage adaptable con las capturas guardadas en los archivos del proyecto. Mantén esas imágenes junto al HTML para que se muestren correctamente.
+
+## Recopilación del Día 8
+
+El Día 8 reúne como cartas los mensajes de los días 1 al 7 e incluye accesos para volver a sus recuerdos. Debajo aparece la dedicatoria especial. Al abrir el Día 8, el video `gemini_generated_video_6f9d5e83.mp4` se reproduce en silencio y en bucle como fondo; se pausa y oculta al salir de ese día. Mantén el archivo junto al HTML. La recopilación no cambia las fechas normales de desbloqueo.
