@@ -7,6 +7,7 @@ const PREVIOUS_DAY_5_MESSAGE = 'Llegamos a la mitad de esta cuenta regresiva de 
 const PREVIOUS_DAY_6_MESSAGE = 'Quería tomarme un momento hoy para recordarte lo valiosa y especial que eres.\n\n[Escribe aquí tu carta o pensamiento del Día 6.]';
 const PREVIOUS_DAY_7_MESSAGE = 'Se acerca un nuevo año de vida lleno de oportunidades, metas y aventuras por cumplir.\n\n[Escribe aquí tus buenos deseos para su próximo año.]';
 const PREVIOUS_DAY_8_MESSAGE = 'La emoción ya se siente en el aire: pasado mañana celebramos tu cumpleaños.\n\n[Espacio para tu mensaje del Día 8.]';
+const PREVIOUS_DAY_9_MESSAGE = 'Mañana es 10 de diciembre. Hoy es el último día de espera antes de celebrar tu vida como te mereces.\n\n[Escribe aquí unas palabras especiales de víspera para el Día 9.]';
 
 function loadAppData() {
   const defaultData = JSON.parse(JSON.stringify(window.BirthdayData.defaultAppData));
@@ -52,6 +53,9 @@ function loadAppData() {
               mergedDay.message = defaultDay.message;
             }
             if (defaultDay.day === 8 && savedDay.message === PREVIOUS_DAY_8_MESSAGE) {
+              mergedDay.message = defaultDay.message;
+            }
+            if (defaultDay.day === 9 && savedDay.message === PREVIOUS_DAY_9_MESSAGE) {
               mergedDay.message = defaultDay.message;
             }
             return mergedDay;

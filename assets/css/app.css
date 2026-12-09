@@ -71,6 +71,73 @@ h1, h2, h3, .font-heading {
 
 .animate-shake { animation: gentleShake 0.45s ease-in-out; }
 
+.day-nine-lock-button.is-unlocking {
+  position: relative;
+  animation: dayNineLockShake 0.7s ease-in-out infinite;
+}
+
+.day-nine-lock-button.is-unlocking::after {
+  content: '✨';
+  position: absolute;
+  animation: dayNineSparkle 1.2s ease-in-out infinite;
+}
+
+.day-nine-progress-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.day-nine-progress-bar.is-running {
+  animation: dayNineUnlockProgress 10s linear forwards;
+}
+
+.day-nine-hint-reveal:not(.hidden) {
+  animation: dayNineHintAppear 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.day-nine-hint-word {
+  display: inline-block;
+  margin-right: 0.24em;
+  opacity: 0;
+  animation: dayNineWordAppear 0.45s ease-out forwards;
+  animation-delay: var(--word-delay, 0ms);
+}
+
+@keyframes dayNineLockShake {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-9deg) translateY(-2px); }
+  75% { transform: rotate(9deg) translateY(1px); }
+}
+
+@keyframes dayNineSparkle {
+  0%, 100% { opacity: 0; transform: translate(22px, -24px) scale(0.5); }
+  50% { opacity: 1; transform: translate(29px, -31px) scale(1.15); }
+}
+
+@keyframes dayNineUnlockProgress {
+  to { transform: scaleX(1); }
+}
+
+@keyframes dayNineHintAppear {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes dayNineWordAppear {
+  from { opacity: 0; transform: translateY(9px) rotate(-2deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-nine-lock-button.is-unlocking,
+  .day-nine-lock-button.is-unlocking::after,
+  .day-nine-hint-reveal:not(.hidden),
+  .day-nine-hint-word {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #FFF9F6; }
 ::-webkit-scrollbar-thumb { background: #E8DFF5; border-radius: 9999px; }

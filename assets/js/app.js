@@ -4,6 +4,7 @@ window.addEventListener('DOMContentLoaded', () => {
   setupEditorListeners();
   setupDayFourSurprise();
   setupDaySevenReveal();
+  window.setupDayNineDialogue?.();
 
   const localDateKey = () => {
     const now = new Date();

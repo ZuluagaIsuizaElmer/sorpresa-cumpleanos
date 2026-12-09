@@ -232,6 +232,31 @@
           </div>
         </div>
 
+        <section id="day-nine-eve-wrapper" class="hidden mt-6 rounded-[26px] bg-gradient-to-br from-pastelRose via-pastelPeach to-pastelButter p-1 shadow-soft" aria-label="Sorpresa de la víspera del cumpleaños">
+          <div class="rounded-[23px] border border-white/80 bg-white/90 p-5 text-center sm:p-8">
+            <span class="inline-flex items-center gap-2 rounded-full bg-pastelRose/70 px-4 py-1.5 text-xs font-extrabold text-plum sm:text-sm">🎀 Una pregunta antes del gran día 🎀</span>
+            <h3 class="mt-4 font-heading text-xl font-bold text-plum sm:text-2xl">¿Estás lista para mañana, pequeña hermosa?</h3>
+            <div id="day-nine-choice-buttons" class="mt-5 flex flex-wrap justify-center gap-3">
+              <button id="day-nine-yes-btn" type="button" class="inline-flex min-w-24 items-center justify-center gap-2 rounded-full bg-plum px-6 py-3 font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-plum/90 focus:outline-none focus:ring-2 focus:ring-pastelRose focus:ring-offset-2">Sí 💖</button>
+              <button id="day-nine-no-btn" type="button" class="inline-flex min-w-24 items-center justify-center gap-2 rounded-full border border-plum/15 bg-white px-6 py-3 font-bold text-plum shadow-soft transition hover:-translate-y-0.5 hover:bg-pastelRose/40 focus:outline-none focus:ring-2 focus:ring-pastelRose focus:ring-offset-2">No 🙈</button>
+            </div>
+            <p id="day-nine-no-response" class="hidden mt-5 font-heading text-lg font-bold text-plum sm:text-xl" role="status" aria-live="polite">La curiosidad también es buena, ¿no, hermosa? 💗</p>
+            <div id="day-nine-lock-panel" class="hidden mt-6 rounded-[22px] border border-white bg-white/75 px-4 py-6 sm:px-6" aria-label="Intento de abrir el candado del Día 10">
+              <p class="font-heading text-lg font-bold text-plum">¡Sabía que dirías que sí! ✨</p>
+              <p class="mt-2 text-sm leading-relaxed text-mauve">Presiona el candado para intentar abrirlo y espera un poquito...</p>
+              <button id="day-nine-unlock-btn" type="button" class="day-nine-lock-button mt-4 inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-pastelButter to-pastelPeach text-4xl shadow-soft transition hover:scale-105 focus:outline-none focus:ring-2 focus:ring-plum focus:ring-offset-2" aria-label="Presiona el candado para intentar abrir el Día 10">🔒</button>
+              <p id="day-nine-unlock-status" class="mt-3 text-sm font-semibold text-mauve" role="status" aria-live="polite">Presiona el candado para intentar abrirlo 💗</p>
+              <div id="day-nine-progress-track" class="mx-auto mt-4 hidden h-2.5 max-w-sm overflow-hidden rounded-full bg-pastelRose/50" role="progressbar" aria-label="Intentando abrir el candado; espera diez segundos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="day-nine-progress-bar" class="day-nine-progress-bar h-full w-full rounded-full bg-gradient-to-r from-pastelRose to-plum"></div>
+              </div>
+            </div>
+            <div id="day-nine-hint-reveal" class="hidden day-nine-hint-reveal mt-6 rounded-[22px] border border-white bg-white/85 px-4 py-6 sm:px-7" aria-live="polite">
+              <span class="text-3xl" aria-hidden="true">💌✨💗</span>
+              <p id="day-nine-hint-message" class="mt-3 font-heading text-lg font-bold leading-relaxed text-plum sm:text-2xl"></p>
+            </div>
+          </div>
+        </section>
+
         <section id="day-eight-memories-wrapper" class="hidden mt-7 space-y-7" aria-label="Cartas y recuerdos de los días anteriores">
           <div class="rounded-[26px] bg-gradient-to-br from-pastelRose via-pastelLavender to-pastelButter p-1 shadow-soft">
             <div class="rounded-[23px] bg-white/95 p-5 sm:p-7">
@@ -1451,6 +1476,7 @@
   <script src="assets/js/countdown.js"></script>
   <script src="assets/js/day-four-surprise.js"></script>
   <script src="assets/js/day-seven-reveal.js"></script>
+  <script src="assets/js/day-nine-dialogue.js"></script>
   <script src="assets/js/day-eight-memories.js"></script>
   <script src="assets/js/calendar.js"></script>
   <script src="assets/js/editor.js"></script>

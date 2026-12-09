@@ -11,6 +11,7 @@ Abre `index.html` en el navegador. Mantén la carpeta `assets` y el video `gemin
 - `assets/js/countdown.js`: cuenta regresiva, progreso y notificaciones.
 - `assets/js/day-four-surprise.js`: sorpresa animada exclusiva del Día 4.
 - `assets/js/day-seven-reveal.js`: revelado floral de la foto del Día 7.
+- `assets/js/day-nine-dialogue.js`: pregunta y pista interactiva de la víspera, sin adelantar el desbloqueo del Día 10.
 - `assets/js/day-eight-memories.js`: recopilación navegable de las cartas de los días 1 al 7, visible en el Día 8.
 - `assets/js/calendar.js`: calendario y navegación de vistas.
 - `assets/js/editor.js`: personalización y descarga de la configuración en JSON.
@@ -39,3 +40,7 @@ La dedicatoria del Día 5 incluye un collage adaptable con las capturas guardada
 ## Recopilación del Día 8
 
 El Día 8 reúne como cartas los mensajes de los días 1 al 7 e incluye accesos para volver a sus recuerdos. Debajo aparece la dedicatoria especial. Al abrir el Día 8, el video `gemini_generated_video_6f9d5e83.mp4` se reproduce en silencio y en bucle como fondo; se pausa y oculta al salir de ese día. Mantén el archivo junto al HTML. La recopilación no cambia las fechas normales de desbloqueo.
+
+## Sorpresa del Día 9
+
+La víspera pregunta si está lista para mañana. «Sí» muestra un candado que se puede presionar; tras diez segundos aparece la pista del primer regalo. Es una animación y no desbloquea el Día 10, que conserva su fecha normal.
