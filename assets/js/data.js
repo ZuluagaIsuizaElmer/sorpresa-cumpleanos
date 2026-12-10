@@ -12,7 +12,11 @@ window.BirthdayData = {
       { day: 7, dateLabel: '7 de Diciembre', emoji: '🦋', themeBg: 'bg-pastelMint', title: 'Día 7 • Tus sueños y todo lo que viene', imageUrl: 'IMG_20261012_150346.jpg', imageCaption: 'Viendo lo más hermoso que puedo ver y... al costado, la vista al mar.', videoUrl: '', message: 'Y también están nuestras aventuras: caminar por mucho tiempo, pasear juntos y disfrutar cada momento que intento compartir contigo, admirando la persona que eres: una mujer hermosa y valiente. Sigue así, pequeña; con tu ternura y valentía conseguirás muchas de tus metas personales. Y, mientras tanto, seguiremos haciendo florecer este amor tan bonito que tenemos. Te quiero mucho, pequeña... te quiero muchísimo. 💗💕💖❤️💘💞🩷💜🌷🌸😘💋💗💕💖❤️💘💞🩷💜🌷🌸😘💋💗💕💖❤️💘💞🩷💜🌷🌸😘💋' },
       { day: 8, dateLabel: '8 de Diciembre', emoji: '✨', themeBg: 'bg-pastelRose', title: 'Día 8 • Solo faltan dos días', imageUrl: '', videoUrl: '', message: 'La emoción ya se siente en el aire: pasado mañana celebramos tu cumpleaños. 💗✨' },
       { day: 9, dateLabel: '9 de Diciembre', emoji: '🎀', themeBg: 'bg-pastelPeach', title: 'Día 9 • La víspera de tu gran día', imageUrl: '', videoUrl: '', message: 'A un día de la víspera del nacimiento de la persona más especial de mi vida. ¡Espero con ansias ese día! Será hermoso y tendrás la luz de un año de vida nueva. Pequeña hermosa, ¿estás lista para mañana? 💗✨' },
-      { day: 10, dateLabel: '10 de Diciembre', emoji: '🎂', themeBg: 'bg-pastelButter', title: '¡Feliz Cumpleaños! 10 de Diciembre 🎂✨', imageUrl: '', videoUrl: '', message: '¡Llegó el gran día! Hoy celebramos tu vida, tu sonrisa y todo lo maravilloso que eres.\n\n[Aquí puedes escribir tu carta principal de cumpleaños para el 10 de diciembre. ¡Disfruta este día tan especial!]' }
+      { day: 10, dateLabel: '10 de Diciembre', emoji: '🎂', themeBg: 'bg-pastelButter', title: '¡Feliz Cumpleaños! 10 de Diciembre 🎂✨', imageUrl: '', videoUrl: '', message: '¡Llegó el gran día! Hoy celebramos tu vida, tu sonrisa y todo lo maravilloso que eres.\n\nMi querida Vale, antes de tu último regalo, recordemos juntos estos días: responde cinco preguntitas y al final encontrarás tu sorpresa. 💗💕💖❤️💘🎂✨' }
+    ],
+    dayTenRewardVideos: [
+      { title: 'El primer recuerdo', videoUrl: 'WhatsApp Video 2026-12-09 at 6.50.52 PM.mp4' },
+      { title: 'Tu video sorpresa', videoUrl: 'Mi video.mp4' }
     ]
   }
 };

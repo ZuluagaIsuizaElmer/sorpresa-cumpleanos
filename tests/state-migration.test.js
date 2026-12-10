@@ -276,6 +276,55 @@ test('actualiza el mensaje provisional del Día 9 y conserva las dedicatorias pe
   assert.equal(customContext.window.BirthdayApp.data.days[8].message, 'Dedicatoria personalizada del Día 9');
 });
 
+test('actualiza el mensaje provisional del Día 10 y conserva el video personalizado', () => {
+  const context = { window: {}, localStorage: { getItem: () => null }, console };
+  const dataScript = fs.readFileSync(path.join(__dirname, '../assets/js/data.js'), 'utf8');
+  const stateScript = fs.readFileSync(path.join(__dirname, '../assets/js/state.js'), 'utf8');
+  vm.runInNewContext(dataScript, context);
+
+  const savedData = JSON.parse(JSON.stringify(context.window.BirthdayData.defaultAppData));
+  savedData.days[9].message = '¡Llegó el gran día! Hoy celebramos tu vida, tu sonrisa y todo lo maravilloso que eres.\n\n[Aquí puedes escribir tu carta principal de cumpleaños para el 10 de diciembre. ¡Disfruta este día tan especial!]';
+  savedData.days[9].videoUrl = 'mi-video-de-cumple.mp4';
+  context.localStorage = { getItem: () => JSON.stringify(savedData) };
+  vm.runInNewContext(stateScript, context);
+
+  const dayTen = context.window.BirthdayApp.data.days[9];
+  assert.match(dayTen.message, /responde cinco preguntitas/);
+  assert.equal(dayTen.videoUrl, 'mi-video-de-cumple.mp4');
+});
+
+test('recupera un video predeterminado del Día 10 si los datos guardados tenían la ruta vacía', () => {
+  const context = { window: {}, localStorage: { getItem: () => null }, console };
+  const dataScript = fs.readFileSync(path.join(__dirname, '../assets/js/data.js'), 'utf8');
+  const stateScript = fs.readFileSync(path.join(__dirname, '../assets/js/state.js'), 'utf8');
+  vm.runInNewContext(dataScript, context);
+
+  const savedData = JSON.parse(JSON.stringify(context.window.BirthdayData.defaultAppData));
+  context.window.BirthdayData.defaultAppData.days[9].videoUrl = 'sorpresa-dia-10.mp4';
+  savedData.days[9].videoUrl = '';
+  context.localStorage = { getItem: () => JSON.stringify(savedData) };
+  vm.runInNewContext(stateScript, context);
+
+  assert.equal(context.window.BirthdayApp.data.days[9].videoUrl, 'sorpresa-dia-10.mp4');
+});
+
+test('migra el video de recompensa antiguo al segundo espacio y conserva el primer video predeterminado', () => {
+  const context = { window: {}, localStorage: { getItem: () => null }, console };
+  const dataScript = fs.readFileSync(path.join(__dirname, '../assets/js/data.js'), 'utf8');
+  const stateScript = fs.readFileSync(path.join(__dirname, '../assets/js/state.js'), 'utf8');
+  vm.runInNewContext(dataScript, context);
+
+  const savedData = JSON.parse(JSON.stringify(context.window.BirthdayData.defaultAppData));
+  delete savedData.dayTenRewardVideos;
+  savedData.days[9].videoUrl = 'mi-video-antiguo.mp4';
+  context.localStorage = { getItem: () => JSON.stringify(savedData) };
+  vm.runInNewContext(stateScript, context);
+
+  const rewardVideos = context.window.BirthdayApp.data.dayTenRewardVideos;
+  assert.equal(rewardVideos[0].videoUrl, 'WhatsApp Video 2026-12-09 at 6.50.52 PM.mp4');
+  assert.equal(rewardVideos[1].videoUrl, 'mi-video-antiguo.mp4');
+});
+
 test('el parámetro previewDay no adelanta el desbloqueo del calendario', () => {
   const previewContext = createUnlockContext('?previewDay=3', new Date(2026, 11, 2, 23, 8).getTime());
   assert.equal(previewContext.isDayUnlocked(2), true);
@@ -308,17 +357,19 @@ test('la animación de víspera no adelanta el Día 10', () => {
   assert.equal(context.isDayUnlocked(10), true);
 });
 
-test('actualiza la vista activa al llegar el día de desbloqueo', () => {
-  const context = startAppWithSearch('');
-  context.setNow(new Date(2026, 11, 2, 0, 0).getTime());
+test('actualiza el calendario al desbloquearse el Día 10 a medianoche local', () => {
+  const context = startAppWithSearch('', new Date(2026, 11, 9, 23, 59).getTime());
+  assert.equal(context.isDayUnlocked(10), false);
+  context.setNow(new Date(2026, 11, 10, 0, 0).getTime());
   context.tick();
 
-  assert.equal(context.isDayUnlocked(2), true);
+  assert.equal(context.isDayUnlocked(10), true);
   assert.equal(context.calendarRenderCount, 2);
 
-  const detailContext = startAppWithSearch('', new Date(2026, 11, 1, 23, 8).getTime());
+  const detailContext = startAppWithSearch('', new Date(2026, 11, 9, 23, 59).getTime());
   detailContext.setVisibleView('day-detail-view');
-  detailContext.setNow(new Date(2026, 11, 2, 0, 0).getTime());
+  detailContext.setNow(new Date(2026, 11, 10, 0, 0).getTime());
   detailContext.tick();
   assert.equal(detailContext.refreshedNavigationDay, 1);
+  assert.equal(detailContext.isDayUnlocked(10), true);
 });

@@ -5,6 +5,8 @@ window.addEventListener('DOMContentLoaded', () => {
   setupDayFourSurprise();
   setupDaySevenReveal();
   window.setupDayNineDialogue?.();
+  window.setupDayTenQuiz?.();
+  window.setupBirthdayEffects?.();
 
   const localDateKey = () => {
     const now = new Date();

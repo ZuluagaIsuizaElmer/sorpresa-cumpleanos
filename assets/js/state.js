@@ -8,6 +8,7 @@ const PREVIOUS_DAY_6_MESSAGE = 'Quería tomarme un momento hoy para recordarte l
 const PREVIOUS_DAY_7_MESSAGE = 'Se acerca un nuevo año de vida lleno de oportunidades, metas y aventuras por cumplir.\n\n[Escribe aquí tus buenos deseos para su próximo año.]';
 const PREVIOUS_DAY_8_MESSAGE = 'La emoción ya se siente en el aire: pasado mañana celebramos tu cumpleaños.\n\n[Espacio para tu mensaje del Día 8.]';
 const PREVIOUS_DAY_9_MESSAGE = 'Mañana es 10 de diciembre. Hoy es el último día de espera antes de celebrar tu vida como te mereces.\n\n[Escribe aquí unas palabras especiales de víspera para el Día 9.]';
+const PREVIOUS_DAY_10_MESSAGE = '¡Llegó el gran día! Hoy celebramos tu vida, tu sonrisa y todo lo maravilloso que eres.\n\n[Aquí puedes escribir tu carta principal de cumpleaños para el 10 de diciembre. ¡Disfruta este día tan especial!]';
 
 function loadAppData() {
   const defaultData = JSON.parse(JSON.stringify(window.BirthdayData.defaultAppData));
@@ -16,9 +17,20 @@ function loadAppData() {
     if (saved) {
       const parsed = JSON.parse(saved);
       if (parsed && Array.isArray(parsed.days) && parsed.days.length === 10) {
+        const savedRewardVideos = Array.isArray(parsed.dayTenRewardVideos) ? parsed.dayTenRewardVideos : null;
+        const legacyRewardVideo = parsed.days.find((day) => day.day === 10)?.videoUrl;
+        const dayTenRewardVideos = defaultData.dayTenRewardVideos.map((defaultVideo, index) => {
+          const savedVideo = savedRewardVideos?.[index];
+          return {
+            ...defaultVideo,
+            ...(savedVideo || {}),
+            videoUrl: savedVideo?.videoUrl || (index === 1 && !savedRewardVideos && legacyRewardVideo) || defaultVideo.videoUrl
+          };
+        });
         return {
           ...defaultData,
           ...parsed,
+          dayTenRewardVideos,
           days: defaultData.days.map((defaultDay) => {
             const savedDay = parsed.days.find((day) => day.day === defaultDay.day);
             if (!savedDay) return defaultDay;
@@ -57,6 +69,12 @@ function loadAppData() {
             }
             if (defaultDay.day === 9 && savedDay.message === PREVIOUS_DAY_9_MESSAGE) {
               mergedDay.message = defaultDay.message;
+            }
+            if (defaultDay.day === 10 && savedDay.message === PREVIOUS_DAY_10_MESSAGE) {
+              mergedDay.message = defaultDay.message;
+            }
+            if (defaultDay.day === 10 && !savedDay.videoUrl) {
+              mergedDay.videoUrl = defaultDay.videoUrl;
             }
             return mergedDay;
           })

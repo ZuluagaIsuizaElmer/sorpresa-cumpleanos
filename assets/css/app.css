@@ -61,6 +61,411 @@ h1, h2, h3, .font-heading {
   animation: fadeSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+.day-ten-choice {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(106, 85, 122, 0.16);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.88);
+  color: #493956;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: left;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.day-ten-choice:hover,
+.day-ten-choice[aria-pressed='true'] {
+  border-color: rgba(185, 155, 216, 0.8);
+  background: #f3eafe;
+}
+
+.day-ten-choice:hover {
+  transform: translateY(-1px);
+}
+
+.day-ten-choice:focus-visible {
+  outline: 3px solid #8766a0;
+  outline-offset: 2px;
+}
+
+.day-ten-reward-stage {
+  position: relative;
+  min-height: 18rem;
+  overflow: hidden;
+  isolation: isolate;
+  border: 5px solid rgba(255, 255, 255, 0.94);
+  border-radius: 1.6rem;
+  background: radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.9), transparent 25%), radial-gradient(circle at 90% 82%, rgba(255, 225, 233, 0.75), transparent 30%), linear-gradient(135deg, #f3eafe, #fff1f4 55%, #fff7df);
+  box-shadow: 0 18px 42px rgba(73, 57, 86, 0.16), 0 0 0 1px rgba(232, 199, 215, 0.45);
+}
+
+.day-ten-reward-video-wrapper,
+.day-ten-reward-placeholder {
+  position: relative;
+  z-index: 1;
+  min-height: 18rem;
+}
+
+.day-ten-reward-video-wrapper video {
+  margin-inline: auto;
+  max-height: min(70vh, 38rem);
+  object-fit: contain;
+}
+
+.day-ten-reward-placeholder:not(.hidden) {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.day-ten-second-video-intro:not(.hidden) {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 5vw, 3rem);
+  overflow: hidden;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.97), rgba(255, 241, 244, 0.96) 58%, rgba(243, 234, 254, 0.97));
+  color: #493956;
+  text-align: center;
+  animation: dayTenIntroAppear 550ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.day-ten-final-note:not(.hidden) {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 1.5rem;
+  background: linear-gradient(145deg, rgba(255, 238, 244, 0.98), rgba(255, 249, 250, 0.98) 52%, rgba(255, 231, 238, 0.98));
+  box-shadow: 0 16px 38px rgba(190, 94, 132, 0.15), inset 0 0 0 1px rgba(224, 141, 168, 0.12);
+  color: #743b56;
+  text-align: center;
+  animation: dayTenIntroAppear 550ms ease both;
+}
+
+.day-ten-final-note-hearts {
+  color: #c45d83;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  letter-spacing: 0.16em;
+}
+
+.day-ten-final-note-message {
+  max-width: 46rem;
+  margin: 0.8rem auto 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.05rem, 2.8vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.day-ten-final-button {
+  min-width: 7rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(145, 75, 105, 0.14);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.day-ten-final-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 22px rgba(145, 75, 105, 0.2);
+}
+
+.day-ten-final-button:focus-visible {
+  outline: 3px solid #9a4e70;
+  outline-offset: 3px;
+}
+
+.day-ten-final-button--yes {
+  background: linear-gradient(120deg, #e98eaa, #d97198);
+  color: white;
+}
+
+.day-ten-final-button--no {
+  background: rgba(255, 255, 255, 0.9);
+  color: #743b56;
+}
+
+.day-ten-followup-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.day-ten-followup-countdown-grid > div {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem 0.35rem;
+  border: 1px solid rgba(222, 147, 171, 0.32);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.day-ten-followup-countdown-grid span {
+  color: #a64f71;
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.day-ten-followup-countdown-grid small {
+  color: #815a6a;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .day-ten-followup-countdown-grid {
+    gap: 0.35rem;
+  }
+
+  .day-ten-followup-countdown-grid > div {
+    padding-inline: 0.2rem;
+  }
+}
+
+.day-ten-second-video-intro-icon {
+  display: grid;
+  width: clamp(3.5rem, 14vw, 5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff, #ffe2eb);
+  box-shadow: 0 12px 30px rgba(114, 78, 123, 0.18);
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  animation: dayTenIntroHeart 1.3s ease-in-out infinite;
+}
+
+.day-ten-second-video-intro-message {
+  max-width: 34rem;
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.85);
+  animation: dayTenIntroMessage 850ms 100ms both;
+}
+
+.day-ten-second-video-intro-hearts {
+  color: #bd668d;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  letter-spacing: 0.22em;
+  animation: dayTenIntroHeart 1.6s ease-in-out infinite reverse;
+}
+
+.day-ten-second-video-intro-progress {
+  position: absolute;
+  right: clamp(1rem, 4vw, 2rem);
+  bottom: clamp(1rem, 4vw, 1.5rem);
+  left: clamp(1rem, 4vw, 2rem);
+  height: 0.35rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(185, 155, 216, 0.25);
+}
+
+.day-ten-second-video-intro-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d985a3, #b99bd8, #f1c86d);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: dayTenIntroProgress 5s linear both;
+}
+
+@keyframes dayTenIntroAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dayTenIntroMessage {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes dayTenIntroHeart {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.06); }
+}
+
+@keyframes dayTenIntroProgress {
+  to { transform: scaleX(1); }
+}
+
+.day-ten-reward-curtain {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.day-ten-reward-curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 9%, transparent 9% 18%), linear-gradient(145deg, #d985a3, #ad5f83 55%, #754c79);
+  box-shadow: inset 0 0 28px rgba(27, 16, 36, 0.22);
+  transition: transform 760ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.day-ten-reward-curtain-panel--left {
+  left: 0;
+  border-right: 3px solid rgba(255, 226, 173, 0.9);
+}
+
+.day-ten-reward-curtain-panel--right {
+  right: 0;
+  border-left: 3px solid rgba(255, 226, 173, 0.9);
+}
+
+.day-ten-reward-curtain.is-open .day-ten-reward-curtain-panel--left {
+  transform: translateX(-102%);
+}
+
+.day-ten-reward-curtain.is-open .day-ten-reward-curtain-panel--right {
+  transform: translateX(102%);
+}
+
+.day-ten-reward-curtain-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 2px solid rgba(255, 226, 173, 0.9);
+  border-radius: 50%;
+  background: #5b3e67;
+  color: #fff7df;
+  font-size: 1.6rem;
+  box-shadow: 0 5px 18px rgba(27, 16, 36, 0.3);
+  transform: translate(-50%, -50%);
+  transition: opacity 250ms ease, transform 350ms ease;
+}
+
+.day-ten-reward-curtain.is-open .day-ten-reward-curtain-center {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-ten-final-note:not(.hidden),
+  .day-ten-second-video-intro:not(.hidden),
+  .day-ten-second-video-intro-icon,
+  .day-ten-second-video-intro-message,
+  .day-ten-second-video-intro-hearts,
+  .day-ten-second-video-intro-progress span {
+    animation: none;
+  }
+
+  .day-ten-second-video-intro-progress span {
+    transform: scaleX(1);
+  }
+}
+
+.birthday-falling-heart {
+  position: absolute;
+  top: -3rem;
+  font-size: clamp(1.15rem, 3vw, 2rem);
+  opacity: 0.86;
+  filter: drop-shadow(0 3px 6px rgba(114, 78, 123, 0.18));
+  animation-name: birthdayHeartFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes birthdayHeartFall {
+  from { transform: translate3d(0, -5vh, 0) rotate(-12deg); }
+  to { transform: translate3d(0, 112vh, 0) rotate(18deg); }
+}
+
+.birthday-cake-overlay {
+  background: radial-gradient(circle at 50% 40%, rgba(255, 250, 239, 0.98), rgba(252, 225, 228, 0.98) 54%, rgba(232, 223, 245, 0.99));
+}
+
+.birthday-cake-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.birthday-cake {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  z-index: 1;
+  display: block;
+  font-size: clamp(5rem, 18vw, 10rem);
+  line-height: 1;
+  filter: drop-shadow(0 14px 14px rgba(88, 61, 93, 0.24));
+  transform: translate(-50%, -50%);
+}
+
+.birthday-cake.is-bouncing {
+  animation: birthdayCakeBounce 420ms ease-in-out infinite alternate;
+}
+
+.birthday-cake.is-centered {
+  transition: left 650ms cubic-bezier(0.22, 1, 0.36, 1), top 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes birthdayCakeBounce {
+  from { filter: drop-shadow(0 10px 10px rgba(88, 61, 93, 0.18)); }
+  to { filter: drop-shadow(0 22px 18px rgba(88, 61, 93, 0.3)); }
+}
+
+.birthday-cake-greeting {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  z-index: 2;
+  width: min(90vw, 48rem);
+  padding: 1.5rem;
+  transform: translate(-50%, -50%);
+}
+
+.birthday-cake-greeting:not(.hidden) {
+  animation: birthdayGreetingAppear 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.birthday-big-heart {
+  font-size: clamp(4.5rem, 17vw, 8rem);
+  line-height: 1;
+  filter: drop-shadow(0 10px 14px rgba(211, 76, 120, 0.22));
+  animation: birthdayHeartBeat 900ms ease-in-out infinite alternate;
+}
+
+@keyframes birthdayGreetingAppear {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 24px)) scale(0.94); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes birthdayHeartBeat {
+  from { transform: scale(0.94); }
+  to { transform: scale(1.08); }
+}
+
 @keyframes gentleShake {
   0%, 100% { transform: translateX(0); }
   20% { transform: translateX(-6px) rotate(-1deg); }
@@ -129,6 +534,25 @@ h1, h2, h3, .font-heading {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .day-ten-reward-curtain-panel,
+  .day-ten-reward-curtain-center {
+    transition-duration: 1ms;
+  }
+  .day-ten-choice,
+  .day-ten-choice:hover {
+    transition: none;
+    transform: none;
+  }
+
+  .birthday-falling-heart,
+  .birthday-cake.is-bouncing,
+  .birthday-big-heart {
+    animation: none;
+  }
+
+  .birthday-cake-greeting:not(.hidden) {
+    animation-duration: 1ms;
+  }
   .day-nine-lock-button.is-unlocking,
   .day-nine-lock-button.is-unlocking::after,
   .day-nine-hint-reveal:not(.hidden),

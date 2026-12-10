@@ -13,9 +13,10 @@ Abre `index.html` en el navegador. Mantén la carpeta `assets` y el video `gemin
 - `assets/js/day-seven-reveal.js`: revelado floral de la foto del Día 7.
 - `assets/js/day-nine-dialogue.js`: pregunta y pista interactiva de la víspera, sin adelantar el desbloqueo del Día 10.
 - `assets/js/day-eight-memories.js`: recopilación navegable de las cartas de los días 1 al 7, visible en el Día 8.
+- `assets/js/day-ten-quiz.js`: cinco preguntas de recuerdos que desbloquean los videos de recompensa del Día 10.
 - `assets/js/calendar.js`: calendario y navegación de vistas.
 - `assets/js/editor.js`: personalización y descarga de la configuración en JSON.
-- `assets/js/celebrations.js`: melodía y confeti.
+- `assets/js/celebrations.js`: melodía, confeti, corazones en la última hora y la celebración de la torta al llegar el cumpleaños.
 - `assets/js/flower-game.js`: minijuego de flores exclusivo del Día 2.
 - `assets/js/app.js`: inicialización y conexión de eventos.
 
@@ -24,6 +25,10 @@ Los scripts se cargan en ese orden desde el HTML para que cada módulo tenga dis
 ## Fotos y videos por día
 
 Cada día admite una foto en `imageUrl` y un video en `videoUrl` dentro de `assets/js/data.js`. El Día 1 ya muestra `VID_20250816_205323.mp4`; deja ese archivo junto al HTML. Para otros recuerdos, coloca los archivos junto al HTML o en una subcarpeta y escribe una ruta relativa, por ejemplo `recuerdos/foto-dia-2.jpg` o `recuerdos/video-dia-2.mp4`. También puedes usar una URL completa. Conserva los archivos multimedia junto con el HTML y la carpeta `assets` al compartir la aplicación.
+
+## Gran final del Día 10
+
+El Día 10 se desbloquea automáticamente a medianoche local del 10 de diciembre y presenta cinco preguntas sobre los recuerdos de los días anteriores. Al responderlas correctamente se abre el telón del primer video; al avanzar, el telón se cierra y abre el segundo recuerdo. `WhatsApp Video 2026-12-09 at 6.50.52 PM.mp4` y `Mi video.mp4` están conectados en `dayTenRewardVideos` de `assets/js/data.js`. Durante la última hora antes de medianoche caen corazones sobre el calendario, y cuando termina el conteo una torta rebota por la pantalla antes de revelar el saludo de cumpleaños.
 
 ## Minijuego del Día 2
 

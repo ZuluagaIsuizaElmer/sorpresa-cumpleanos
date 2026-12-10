@@ -3,6 +3,7 @@ function updateCountdown() {
   const now = new Date();
   const birthdayDate = new Date(app.targetYear, app.targetMonth, app.birthdayDay, 0, 0, 0);
   const diff = birthdayDate - now;
+  window.updateBirthdayEffects?.(diff);
   const unlockedCount = app.data.days.filter((item) => isDayUnlocked(item.day)).length;
   const progressLabel = document.getElementById('countdown-progress-label');
   const progressBar = document.getElementById('countdown-progress-bar');

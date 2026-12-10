@@ -66,6 +66,7 @@ function switchView(viewId) {
     window.resetDaySevenReveal?.();
     window.resetDayNineDialogue?.();
     window.setDayEightMemoriesVisibility?.(null);
+    window.pauseDayTenRewardVideo?.();
     document.getElementById('detail-video').pause();
     document.getElementById('day-six-video').pause();
   }
@@ -88,6 +89,7 @@ function openDayView(dayNumber) {
   const item = app.data.days.find((day) => day.day === dayNumber);
   if (!item) return;
   stopBirthdayMelody();
+  if (dayNumber === 10) playBirthdayMelody();
 
   const datePill = document.getElementById('detail-date-pill');
   datePill.textContent = item.dateLabel;
@@ -117,7 +119,7 @@ function openDayView(dayNumber) {
   video.pause();
   video.removeAttribute('src');
   video.load();
-  if (dayNumber !== 6 && hasVideo) {
+  if (dayNumber !== 6 && dayNumber !== 10 && hasVideo) {
     video.src = item.videoUrl.trim();
     videoWrapper.classList.remove('hidden');
   } else {
@@ -141,6 +143,7 @@ function openDayView(dayNumber) {
   }
 
   document.getElementById('day10-special-header').classList.toggle('hidden', dayNumber !== 10);
+  window.setDayTenQuizVisibility?.(dayNumber);
   if (dayNumber === 10) launchConfetti();
   updateDayNavigation(dayNumber);
   switchView('day-detail-view');

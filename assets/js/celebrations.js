@@ -88,3 +88,107 @@ function launchConfetti() {
   }
   requestAnimationFrame(animate);
 }
+
+let birthdayCelebrationStarted = false;
+
+function setupBirthdayEffects() {
+  const heartRain = document.getElementById('birthday-heart-rain');
+  const hearts = ['💗', '💕', '💖', '❤️', '💞'];
+  for (let index = 0; index < 24; index += 1) {
+    const heart = document.createElement('span');
+    heart.className = 'birthday-falling-heart';
+    heart.textContent = hearts[index % hearts.length];
+    heart.style.left = `${(index * 41) % 97}%`;
+    heart.style.animationDuration = `${5 + (index % 5)}s`;
+    heart.style.animationDelay = `${-(index % 9)}s`;
+    heartRain.appendChild(heart);
+  }
+
+  document.getElementById('birthday-cake-open-gift-btn').addEventListener('click', () => {
+    document.getElementById('birthday-cake-overlay').classList.add('hidden');
+    if (typeof openDayView === 'function') openDayView(10);
+  });
+}
+
+function showBirthdayGreeting() {
+  document.getElementById('birthday-cake-greeting').classList.remove('hidden');
+}
+
+function startBirthdayCakeCelebration() {
+  if (birthdayCelebrationStarted) return;
+  birthdayCelebrationStarted = true;
+
+  const overlay = document.getElementById('birthday-cake-overlay');
+  const cake = document.getElementById('birthday-cake');
+  const greeting = document.getElementById('birthday-cake-greeting');
+  const heartRain = document.getElementById('birthday-heart-rain');
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  heartRain.classList.add('hidden');
+  overlay.classList.remove('hidden');
+  greeting.classList.add('hidden');
+  if (reduceMotion) {
+    cake.classList.add('is-centered');
+    cake.style.left = '50%';
+    cake.style.top = '34%';
+    showBirthdayGreeting();
+    return;
+  }
+
+  cake.classList.add('is-bouncing');
+  let x = window.innerWidth * 0.18;
+  let y = window.innerHeight * 0.28;
+  let velocityX = 570;
+  let velocityY = 430;
+  let startTime = null;
+  let previousTime = null;
+  const radius = 48;
+
+  const animateCake = (time) => {
+    if (startTime === null) startTime = time;
+    const delta = previousTime === null ? 0 : Math.min((time - previousTime) / 1000, 0.04);
+    previousTime = time;
+    x += velocityX * delta;
+    y += velocityY * delta;
+
+    if (x < radius || x > window.innerWidth - radius) velocityX *= -1;
+    if (y < radius || y > window.innerHeight - radius) velocityY *= -1;
+    x = Math.max(radius, Math.min(window.innerWidth - radius, x));
+    y = Math.max(radius, Math.min(window.innerHeight - radius, y));
+    cake.style.left = `${x}px`;
+    cake.style.top = `${y}px`;
+    cake.style.transform = `translate(-50%, -50%) rotate(${Math.sin(time / 120) * 18}deg)`;
+
+    if (time - startTime < 3600) {
+      window.requestAnimationFrame(animateCake);
+      return;
+    }
+
+    cake.classList.remove('is-bouncing');
+    cake.classList.add('is-centered');
+    cake.style.left = '50%';
+    cake.style.top = '34%';
+    cake.style.transform = 'translate(-50%, -50%) rotate(0deg)';
+    window.setTimeout(showBirthdayGreeting, 650);
+  };
+
+  window.requestAnimationFrame(animateCake);
+}
+
+function updateBirthdayEffects(diff) {
+  const heartRain = document.getElementById('birthday-heart-rain');
+  const calendarView = document.getElementById('calendar-view');
+  if (diff <= 0) {
+    heartRain.classList.add('hidden');
+    startBirthdayCakeCelebration();
+    return;
+  }
+
+  const isCalendarVisible = !calendarView.classList.contains('hidden');
+  const isLastHour = diff <= 60 * 60 * 1000;
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  heartRain.classList.toggle('hidden', !(isLastHour && isCalendarVisible && !reduceMotion));
+}
+
+window.setupBirthdayEffects = setupBirthdayEffects;
+window.updateBirthdayEffects = updateBirthdayEffects;
